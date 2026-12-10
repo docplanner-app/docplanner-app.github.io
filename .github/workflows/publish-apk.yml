@@ -11,13 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch build 138
-        run: curl -sSL -o DocPlanner.apk "https://drive.usercontent.google.com/download?id=1bKBa39Nm8MQnQ-n5CSst8w1ZYTlOKnd1&export=download&confirm=true"
+        run: curl -sSL -o DocPlanner.apk "https://drive.usercontent.google.com/download?id=1LCfIW73KqSFdkGIcuaBB4sNQ0_j-9tNX&export=download&confirm=true"
       - name: Verify the download is the real build
         run: |
           echo "bytes: $(stat -c%s DocPlanner.apk)"
           echo "sha256: $(sha256sum DocPlanner.apk)"
           test "$(stat -c%s DocPlanner.apk)" = "4718691"
-          test "$(sha256sum DocPlanner.apk | cut -d' ' -f1)" = "2e9241b4df63af62644c89e4ea8725db50d909caf9d6c5ccaf1ee45cef5789c1"
+          test "$(sha256sum DocPlanner.apk | cut -d' ' -f1)" = "6c81762a12aa2b626acaf4a375c26db0d970386ae68e5d92fdf417fcfa97bc1b"
       - name: Commit as DocPlanner.apk
         run: |
           git config user.name "github-actions[bot]"
