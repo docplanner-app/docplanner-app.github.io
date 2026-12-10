@@ -10,17 +10,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch build 137
-        run: curl -sSL -o DocPlanner.apk "https://drive.usercontent.google.com/download?id=1i0SfXvKZK_G_c2FyZtD-VKZejUNyG00c&export=download&confirm=true"
+      - name: Fetch build 138
+        run: curl -sSL -o DocPlanner.apk "https://drive.usercontent.google.com/download?id=1bKBa39Nm8MQnQ-n5CSst8w1ZYTlOKnd1&export=download&confirm=true"
       - name: Verify the download is the real build
         run: |
           echo "bytes: $(stat -c%s DocPlanner.apk)"
           echo "sha256: $(sha256sum DocPlanner.apk)"
           test "$(stat -c%s DocPlanner.apk)" = "4718691"
+          test "$(sha256sum DocPlanner.apk | cut -d' ' -f1)" = "2e9241b4df63af62644c89e4ea8725db50d909caf9d6c5ccaf1ee45cef5789c1"
       - name: Commit as DocPlanner.apk
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add DocPlanner.apk
-          git diff --cached --quiet || git commit -m "Publish build 137 as DocPlanner.apk"
+          git diff --cached --quiet || git commit -m "Publish build 138 as DocPlanner.apk"
           git push
