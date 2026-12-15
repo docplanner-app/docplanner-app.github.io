@@ -8,20 +8,36 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      # Set these three to the build being published (the Drive id of the uploaded APK).
+      DRIVE_ID: "1mP8jDdb5ktSzOlbYEBMZoA4saPaPsYQi"
+      EXPECT_BYTES: "4718691"
+      EXPECT_SHA256: "ef55ee6529556f0f89697259ec63825fbd71b7ea647931c4b4985edffec27e4d"
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch build 145
-        run: curl -sSL -o DocPlanner.apk "https://drive.usercontent.google.com/download?id=1GCNWU4zibu63z3oES1thXMmza0IHflP7&export=download&confirm=true"
+      - name: Fetch the build
+        run: curl -sSL -o DocPlanner.apk "https://drive.usercontent.google.com/download?id=${DRIVE_ID}&export=download&confirm=true"
       - name: Verify the download is the real build
         run: |
           echo "bytes: $(stat -c%s DocPlanner.apk)"
           echo "sha256: $(sha256sum DocPlanner.apk)"
-          test "$(stat -c%s DocPlanner.apk)" = "4718691"
-          test "$(sha256sum DocPlanner.apk | cut -d' ' -f1)" = "edfa70cd0a1c1f4e88e8486865b842d23f615b5c7f07bfde7a03229d8bbfbf06"
-      - name: Commit as DocPlanner.apk
+          test "$(stat -c%s DocPlanner.apk)" = "$EXPECT_BYTES"
+          test "$(sha256sum DocPlanner.apk | cut -d' ' -f1)" = "$EXPECT_SHA256"
+      - name: Write version.json from the APK's own manifest
         run: |
+          AAPT2="$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)"
+          test -n "$AAPT2" || { echo "no aapt2 in this runner image"; exit 1; }
+          BADGING="$("$AAPT2" dump badging DocPlanner.apk | head -1)"
+          VC="$(echo "$BADGING" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")"
+          VN="$(echo "$BADGING" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")"
+          test -n "$VC" && test -n "$VN" || { echo "could not read versionCode/versionName from the APK"; exit 1; }
+          printf '{"versionCode":%s,"versionName":"%s","apk":"https://docplanner-app.github.io/DocPlanner.apk"}\n' "$VC" "$VN" > version.json
+          cat version.json
+      - name: Commit the APK and version.json
+        run: |
+          VC="$(sed -n 's/.*"versionCode":\([0-9]*\).*/\1/p' version.json)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add DocPlanner.apk
-          git diff --cached --quiet || git commit -m "Publish build 145 as DocPlanner.apk"
+          git add DocPlanner.apk version.json
+          git diff --cached --quiet || git commit -m "Publish build $VC as DocPlanner.apk"
           git push
