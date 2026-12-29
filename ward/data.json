@@ -1,0 +1,1460 @@
+{
+ "app": "surgery-ward",
+ "version": 1,
+ "updatedAt": "2026-12-29T22:13:29+02:00",
+ "roundDate": "2026-12-29",
+ "roundName": "Morning Round (AM)",
+ "patients": [
+  {
+   "id": "p1",
+   "n": 1,
+   "ar": "عزيزة شوقي",
+   "en": "Aziza Shawky",
+   "age": 52,
+   "sex": "F",
+   "sexInferred": true,
+   "bed": "Department",
+   "location": "Department",
+   "status": "active",
+   "diagnosis": "Sigmoid cancer — Sigmoidectomy (resection and anastomosis)",
+   "admission": "Saturday (26/12/2026)",
+   "admissionDate": "2026-12-26",
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "",
+   "pshx": "",
+   "operative": [],
+   "imaging": [],
+   "rounds": [
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "Vitally stable",
+      "Abdomen": "Lax, tender wound site",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "Pass flatus",
+      "Stool": "No stool",
+      "Feeding": "NPO",
+      "Drain Output": "Rt tubal drain 200 cc serosanguinous; subcutaneous 50 cc serosanguinous — both emptied"
+     },
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "2026-12-23",
+     "values": {
+      "Hb": "9.7",
+      "WBC": "7.24",
+      "Plt": "272",
+      "ALT": "6.0",
+      "AST": "10.0",
+      "Albumin": "3.04",
+      "CRP": "23.29",
+      "Urea": "22.60",
+      "Creatinine": "0.41",
+      "Na": "139.0",
+      "K": "4.00",
+      "PT": "12.3",
+      "INR": "1.00"
+     }
+    },
+    {
+     "date": "2026-12-28",
+     "values": {
+      "Hb": "11.6",
+      "WBC": "18.4",
+      "Plt": "273",
+      "Albumin": "3.3",
+      "CRP": "176",
+      "Na": "144",
+      "K": "4"
+     }
+    }
+   ],
+   "labOrder": [
+    "Hb",
+    "WBC",
+    "Plt",
+    "ALT",
+    "AST",
+    "Albumin",
+    "CRP",
+    "Urea",
+    "Creatinine",
+    "Na",
+    "K",
+    "PT",
+    "INR"
+   ],
+   "labRef": {
+    "Hb": "M 13–17.5 / F 12–15.5",
+    "WBC": "4–11",
+    "Plt": "150–400",
+    "ALT": "0–40 U/L",
+    "AST": "0–40 U/L",
+    "Albumin": "3.5–5.0",
+    "CRP": "< 5",
+    "Urea": "15–45",
+    "Creatinine": "0.6–1.2",
+    "Na": "136–146",
+    "K": "3.5–5.1",
+    "PT": "11–13.5 sec",
+    "INR": "0.8–1.2"
+   },
+   "orders": [
+    "Kleksan (كلكسان) 40 mg IV every 24 h"
+   ],
+   "requested": [],
+   "missing": "sex, admission date, chief complaint, PMHx, PSHx, operative data (no OD in any round — the round names the operation only), imaging, today's labs, discharge plan.",
+   "discharge": null
+  },
+  {
+   "id": "p2",
+   "n": 2,
+   "ar": "سالم نجيب",
+   "en": "Salem Naguib",
+   "age": 48,
+   "sex": "M",
+   "sexInferred": true,
+   "bed": "Department",
+   "location": "Department",
+   "status": "active",
+   "diagnosis": "MVO — porto-mesenteric venous thrombosis",
+   "admission": "Wednesday (23/12/2026)",
+   "admissionDate": "2026-12-23",
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "Abdominal pain, nausea and constipation since 1 day",
+   "pmhx": "Liver cirrhosis",
+   "pshx": "Splenectomy (since 25 years)",
+   "operative": [],
+   "imaging": [
+    {
+     "label": "U/S Admission",
+     "text": "Colonic gaseous distention, with fecal matter overloading (partial impaction), with mildly dilated small bowel loops proximal to it — ? 2ry intestinal ileus rather than obstructive bowel changes at scanning time, for clinical correlation / follow up. PV is average in caliber (12.5 mm), shows partial peripheral non-occlusive old thrombotic changes, also extending to the distal part of the SMV (?? non-occlusive old thrombotic changes). Patent normal biphasic flow SMA."
+    },
+    {
+     "label": "CT abdomen & pelvis with IV contrast (report)",
+     "text": "Acute partial to near total thrombosis along the porto-mesenteric axis, involving the portal vein and the visualized course of the superior mesenteric vein and its tributaries. Associated with diffuse mural thickening of the jejunal and some ileal loops (mid abdomen and left lower quadrant) with edematous changes, no mural air loculi or obstructive changes; diffuse permeation of the mesenteric fat; mild intra-peritoneal free fluid at the pelvis. Features suggest sequelae of small bowel venous ischaemic changes secondary to the portal and superior mesenteric venous thrombosis."
+    }
+   ],
+   "rounds": [
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "Vitally stable",
+      "Abdomen": "Lax, tender upper abdomen",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "Pass flatus",
+      "Stool": "Pass stool",
+      "Feeding": "Regular diet",
+      "Notes": "CT report received — see Imaging"
+     },
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "admission",
+     "values": {
+      "Hb": "13.3",
+      "WBC": "8.40",
+      "Plt": "488",
+      "ALT": "25.0",
+      "AST": "15.0",
+      "Albumin": "3.81",
+      "CRP": "161.73",
+      "Urea": "31.30",
+      "Creatinine": "0.64",
+      "Na": "138.0",
+      "K": "3.99",
+      "PT": "14.5",
+      "INR": "1.28"
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "values": {
+      "Hb": "13.3",
+      "WBC": "9.64",
+      "Plt": "591",
+      "CRP": "197.3"
+     }
+    }
+   ],
+   "labOrder": [
+    "Hb",
+    "WBC",
+    "Plt",
+    "ALT",
+    "AST",
+    "Albumin",
+    "CRP",
+    "Urea",
+    "Creatinine",
+    "Na",
+    "K",
+    "PT",
+    "INR"
+   ],
+   "labRef": {
+    "Hb": "M 13–17.5 / F 12–15.5",
+    "WBC": "4–11",
+    "Plt": "150–400",
+    "ALT": "0–40 U/L",
+    "AST": "0–40 U/L",
+    "Albumin": "3.5–5.0",
+    "CRP": "< 5",
+    "Urea": "15–45",
+    "Creatinine": "0.6–1.2",
+    "Na": "136–146",
+    "K": "3.5–5.1",
+    "PT": "11–13.5 sec",
+    "INR": "0.8–1.2"
+   },
+   "orders": [
+    "Kleksan (كليكسان) 60 mg IV every 12 h",
+    "Trental (ترينتال) every 12 h"
+   ],
+   "requested": [],
+   "missing": "sex, operative data (managed conservatively — no operation documented), today's labs, discharge plan.",
+   "discharge": null
+  },
+  {
+   "id": "p3",
+   "n": 3,
+   "ar": "فرحة عبدالحي",
+   "en": "Farha Abd El-Hay",
+   "age": 50,
+   "sex": "F",
+   "sexInferred": true,
+   "bed": "Department",
+   "location": "Department",
+   "status": "active",
+   "diagnosis": "Open cholecystectomy",
+   "admission": "",
+   "admissionDate": null,
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "",
+   "pshx": "",
+   "operative": [
+    "Under general anaesthesia, good sterilization of skin. Kocher incision was done. Iatrogenic trauma of colon and primary repair was done. Cholecystectomy was done and insertion of rubber drain."
+   ],
+   "imaging": [],
+   "rounds": [
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "Vitally stable",
+      "Abdomen": "Lax, tender wound site",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "Pass flatus",
+      "Stool": "Pass stool yesterday",
+      "Feeding": "Regular diet",
+      "Drain Output": "Rubber drain soaked serosanguinous"
+     },
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "2026-12-24",
+     "values": {
+      "Hb": "11.8",
+      "WBC": "6.6",
+      "Plt": "216",
+      "Albumin": "3.78",
+      "CRP": "216",
+      "Na": "143",
+      "K": "3.7"
+     }
+    }
+   ],
+   "labOrder": [
+    "Hb",
+    "WBC",
+    "Plt",
+    "Albumin",
+    "CRP",
+    "Na",
+    "K"
+   ],
+   "labRef": {
+    "Hb": "M 13–17.5 / F 12–15.5",
+    "WBC": "4–11",
+    "Plt": "150–400",
+    "Albumin": "3.5–5.0",
+    "CRP": "< 5",
+    "Na": "136–146",
+    "K": "3.5–5.1"
+   },
+   "orders": [
+    "Kleksan (كليكسان) 60 mg IV every 12 h"
+   ],
+   "requested": [],
+   "missing": "sex, admission date, chief complaint, PMHx, PSHx, operation date, imaging, today's labs, discharge plan.",
+   "discharge": null
+  },
+  {
+   "id": "p4",
+   "n": 4,
+   "ar": "مديحة عبدالدايم",
+   "en": "Madiha Abd El-Dayem",
+   "age": 52,
+   "sex": "F",
+   "sexInferred": true,
+   "bed": "Department",
+   "location": "Department",
+   "status": "active",
+   "diagnosis": "Paraumbilical hernioplasty",
+   "admission": "",
+   "admissionDate": null,
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "",
+   "pshx": "",
+   "operative": [
+    "Under spinal anaesthesia, good sterilization of skin. Debridement of dead tissue, insertion of tubal drain, and closure by secondary sutures."
+   ],
+   "imaging": [],
+   "rounds": [
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "Vitally stable",
+      "Abdomen": "Lax, tender wound site",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "Pass flatus",
+      "Stool": "Pass stool",
+      "Feeding": "Regular diet",
+      "Drain Output": "Tubal drain 200 cc turbid serous — emptied",
+      "Notes": "Wound culture: no growth"
+     },
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "2026-12-17",
+     "values": {
+      "ALT": "18",
+      "AST": "51",
+      "CRP": "78",
+      "Albumin": "2.95",
+      "Creatinine": "0.87",
+      "Urea": "32",
+      "Na": "137",
+      "K": "4.2",
+      "T. Bilirubin": "0.97",
+      "D. Bilirubin": "0.15",
+      "INR": "1.0",
+      "PT": "14"
+     }
+    }
+   ],
+   "labOrder": [
+    "ALT",
+    "AST",
+    "CRP",
+    "Albumin",
+    "Creatinine",
+    "Urea",
+    "Na",
+    "K",
+    "T. Bilirubin",
+    "D. Bilirubin",
+    "INR",
+    "PT"
+   ],
+   "labRef": {
+    "ALT": "0–40 U/L",
+    "AST": "0–40 U/L",
+    "CRP": "< 5",
+    "Albumin": "3.5–5.0",
+    "Creatinine": "0.6–1.2",
+    "Urea": "15–45",
+    "Na": "136–146",
+    "K": "3.5–5.1",
+    "T. Bilirubin": "0.2–1.2",
+    "D. Bilirubin": "0–0.3",
+    "INR": "0.8–1.2",
+    "PT": "11–13.5 sec"
+   },
+   "orders": [],
+   "requested": [],
+   "missing": "sex, admission date, chief complaint, PMHx, PSHx, operation date, imaging, today's labs, orders (none stated this round), discharge plan.",
+   "discharge": null
+  },
+  {
+   "id": "p5",
+   "n": 5,
+   "ar": "هند صبحي",
+   "en": "Hend Sobhy",
+   "age": 33,
+   "sex": "F",
+   "sexInferred": true,
+   "bed": "Department",
+   "location": "Department",
+   "status": "active",
+   "diagnosis": "Exploration (resection and anastomosis + adhesiolysis)",
+   "admission": "Saturday (26/12/2026)",
+   "admissionDate": "2026-12-26",
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "",
+   "pshx": "",
+   "operative": [
+    "Midline incision. Formal exploration. Extensive adhesions. Adhesiolysis was done. Identification of dilated ileal segment with perforation. Resection anastomosis of 40 cm ileal loop about 1 metre from the ileocaecal valve. Insertion of tubal drains at pelvis and Morrison's pouch."
+   ],
+   "imaging": [],
+   "rounds": [
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "Vitally stable",
+      "Abdomen": "Lax, tender wound site",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "Pass flatus",
+      "Stool": "Pass stool",
+      "Feeding": "Regular diet",
+      "Drain Output": "Morrison's drain empty; pelvic drain traces serosanguinous"
+     },
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "2026-12-22",
+     "values": {
+      "Hb": "10.1",
+      "WBC": "4.29",
+      "Plt": "155",
+      "CRP": "188.72",
+      "Na": "136.0",
+      "K": "3.04"
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "values": {
+      "Hb": "10.9",
+      "WBC": "12.04",
+      "Plt": "168",
+      "CRP": "382.5",
+      "K": "2.71"
+     }
+    },
+    {
+     "date": "2026-12-28",
+     "values": {
+      "Hb": "9.8",
+      "WBC": "7.39",
+      "Plt": "236",
+      "CRP": "76.75",
+      "Na": "137.0",
+      "K": "3.36"
+     }
+    }
+   ],
+   "labOrder": [
+    "Hb",
+    "WBC",
+    "Plt",
+    "CRP",
+    "Na",
+    "K"
+   ],
+   "labRef": {
+    "Hb": "M 13–17.5 / F 12–15.5",
+    "WBC": "4–11",
+    "Plt": "150–400",
+    "CRP": "< 5",
+    "Na": "136–146",
+    "K": "3.5–5.1"
+   },
+   "orders": [
+    "Gastrig (جاستريج) every 8 h",
+    "Aminoliban (امينو ليبان) 1/24 h"
+   ],
+   "requested": [],
+   "missing": "sex, chief complaint, PMHx, PSHx, operation date, imaging, today's labs, discharge plan.",
+   "discharge": null
+  },
+  {
+   "id": "p6",
+   "n": 6,
+   "ar": "علي ابراهيم موسي",
+   "en": "Ali Ibrahim Moussa",
+   "age": 29,
+   "sex": "M",
+   "sexInferred": true,
+   "bed": "Department",
+   "location": "Department",
+   "status": "active",
+   "diagnosis": "Incarcerated diaphragmatic hernia",
+   "admission": "Saturday (26/12/2026)",
+   "admissionDate": "2026-12-26",
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "Free",
+   "pshx": "Free (PMH / PMS recorded as free)",
+   "operative": [
+    "Formal exploration. Identification of left diaphragmatic hernia containing a loop of transverse colon. Reduction of content. Viable bowel loops. Identification of small iatrogenic injury in transverse colon (direct repair). Direct closure of a 4 cm diaphragmatic defect. Insertion of left tubal drain perisplenic and right Morrison drain."
+   ],
+   "imaging": [
+    {
+     "label": "U/S Admission",
+     "text": "A single bowel loop is seen dilated mainly at the left lumbar and iliac fossa regions, measuring up to 30 mm, showing sluggish peristalsis and to-and-fro movement. Mild colonic gaseous distension."
+    }
+   ],
+   "rounds": [
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "Vitally stable",
+      "Abdomen": "Lax, tender wound site",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "No flatus",
+      "Stool": "No stool",
+      "Feeding": "NPO",
+      "Drain Output": "Morrison drain traces serosanguinous; left drain traces serosanguinous",
+      "Ryle": "Empty"
+     },
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "admission",
+     "values": {
+      "Hb": "14.0",
+      "Hct": "40.9",
+      "Plt": "337",
+      "WBC": "13.97",
+      "PT": "12.3",
+      "INR": "1",
+      "Amylase": "21",
+      "ALT": "21",
+      "Lipase": "21",
+      "AST": "58",
+      "Albumin": "4.15",
+      "CRP": "30.2",
+      "Urea": "19.2",
+      "Creatinine": "0.82",
+      "Na": "143",
+      "K": "4.64",
+      "HIV Ab": "Negative",
+      "HBs Ag": "Negative",
+      "HCV Ab": "Negative"
+     }
+    }
+   ],
+   "labOrder": [
+    "Hb",
+    "Hct",
+    "Plt",
+    "WBC",
+    "PT",
+    "INR",
+    "Amylase",
+    "ALT",
+    "Lipase",
+    "AST",
+    "Albumin",
+    "CRP",
+    "Urea",
+    "Creatinine",
+    "Na",
+    "K",
+    "HIV Ab",
+    "HBs Ag",
+    "HCV Ab"
+   ],
+   "labRef": {
+    "Hb": "M 13–17.5 / F 12–15.5",
+    "Plt": "150–400",
+    "WBC": "4–11",
+    "PT": "11–13.5 sec",
+    "INR": "0.8–1.2",
+    "Amylase": "30–110 U/L",
+    "ALT": "0–40 U/L",
+    "Lipase": "0–60 U/L",
+    "AST": "0–40 U/L",
+    "Albumin": "3.5–5.0",
+    "CRP": "< 5",
+    "Urea": "15–45",
+    "Creatinine": "0.6–1.2",
+    "Na": "136–146",
+    "K": "3.5–5.1"
+   },
+   "orders": [],
+   "requested": [],
+   "missing": "sex, chief complaint, operation date, CT report (booked 26/12, report never documented), today's labs, orders (none stated this round), discharge plan.",
+   "discharge": null
+  },
+  {
+   "id": "p7",
+   "n": 7,
+   "ar": "محمد جمعة",
+   "en": "Mohamed Gomaa",
+   "age": 38,
+   "sex": "M",
+   "sexInferred": true,
+   "bed": "Department",
+   "location": "Department",
+   "status": "active",
+   "diagnosis": "Post appendectomy collection",
+   "admission": "Saturday (26/12/2026)",
+   "admissionDate": "2026-12-26",
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "",
+   "pshx": "",
+   "operative": [],
+   "imaging": [
+    {
+     "label": "U/S Admission",
+     "text": "Evidence of retro-caecal large amount of intra-peritoneal loculated turbid fluid collection, averaging roughly 8 x 5 x 5.4 cm (115 cc), with congested surrounding fat planes and minimal free fluid at the right pelvic cavity — suggestive of infected collection (abscess) versus haematoma with superadded infection. No anterior parietal wall collection. No obstructive bowel changes."
+    },
+    {
+     "label": "U/S 29/12",
+     "text": "No significant collection at scan time. Catheter seen in place for follow up."
+    }
+   ],
+   "rounds": [
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "Vitally stable",
+      "Abdomen": "Lax, tender right iliac fossa",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "Pass flatus",
+      "Stool": "Pass stool",
+      "Feeding": "Soft diet started",
+      "Drain Output": "Pigtail 200 cc turbid serosanguinous — emptied",
+      "Notes": "US today: no significant collection"
+     },
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "admission",
+     "values": {
+      "Hb": "14.5",
+      "WBC": "14.16",
+      "Plt": "337",
+      "CRP": "354.05",
+      "ALT": "55",
+      "AST": "38",
+      "Albumin": "3.69",
+      "Urea": "35.7",
+      "Creatinine": "1.16",
+      "Na": "136",
+      "K": "3.96"
+     }
+    },
+    {
+     "date": "2026-12-28",
+     "values": {
+      "Hb": "13.5",
+      "WBC": "15.26",
+      "Plt": "282",
+      "CRP": "363.30",
+      "Albumin": "3.17"
+     }
+    }
+   ],
+   "labOrder": [
+    "Hb",
+    "WBC",
+    "Plt",
+    "CRP",
+    "ALT",
+    "AST",
+    "Albumin",
+    "Urea",
+    "Creatinine",
+    "Na",
+    "K"
+   ],
+   "labRef": {
+    "Hb": "M 13–17.5 / F 12–15.5",
+    "WBC": "4–11",
+    "Plt": "150–400",
+    "CRP": "< 5",
+    "ALT": "0–40 U/L",
+    "AST": "0–40 U/L",
+    "Albumin": "3.5–5.0",
+    "Urea": "15–45",
+    "Creatinine": "0.6–1.2",
+    "Na": "136–146",
+    "K": "3.5–5.1"
+   },
+   "orders": [],
+   "requested": [],
+   "missing": "sex, chief complaint, PMHx, PSHx, index operation (appendicectomy done elsewhere — no OD documented), today's labs, orders (none stated this round), discharge plan.",
+   "discharge": null
+  },
+  {
+   "id": "p8",
+   "n": 8,
+   "ar": "خضرة محمود",
+   "en": "Khadra Mahmoud",
+   "age": 62,
+   "sex": "F",
+   "sexInferred": true,
+   "bed": "Department",
+   "location": "Department",
+   "status": "active",
+   "diagnosis": "Acute abdomen (IO)",
+   "admission": "Saturday (26/12/2026)",
+   "admissionDate": "2026-12-26",
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "Abdominal pain, nausea, anorexia, vomiting since 5 days",
+   "pmhx": "Free",
+   "pshx": "Hernioplasty 15 days ago",
+   "operative": [],
+   "imaging": [
+    {
+     "label": "U/S Admission",
+     "text": "Multiple dilated small bowel loops up to 4 cm with mild interloop free fluid, sluggish peristalsis, preserved wall vascularity. Non-dilated loop at the left iliac fossa with thick edematous wall, ?? transitional zone ?? early ischaemic changes. Impression: small bowel obstruction, for CECT. Patent main mesenteric vessels."
+    },
+    {
+     "label": "CT abdomen & pelvis with contrast",
+     "text": "Dilated distal jejunal and proximal ileal loops (up to 4.8 cm) showing multiple air-fluid levels. Transitional zone at the pelvic region with related small bowel faeces sign. Totally collapsed distal ileum and partially collapsed colon. Mild to moderate free intra-peritoneal fluid. Features suggest small bowel obstruction, likely adhesive — for clinical correlation."
+    }
+   ],
+   "rounds": [
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "Vitally stable",
+      "Abdomen": "Lax, mild distension",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "Pass flatus",
+      "Stool": "Small amount yesterday",
+      "Feeding": "NPO",
+      "Ryle": "Removed",
+      "Notes": "CT report received — see Imaging"
+     },
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "admission",
+     "values": {
+      "Hb": "11.3",
+      "WBC": "8.56",
+      "Plt": "317",
+      "Urea": "23.3",
+      "Creatinine": "0.58",
+      "ALT": "14",
+      "AST": "14",
+      "Na": "136",
+      "K": "4.07",
+      "Amylase": "8",
+      "Lipase": "10",
+      "PT": "12.3",
+      "INR": "1.00",
+      "CRP": "10.47"
+     }
+    },
+    {
+     "date": "2026-12-27",
+     "values": {
+      "Hb": "11.2",
+      "WBC": "9.10",
+      "Plt": "242",
+      "Na": "135.0",
+      "K": "4.14",
+      "CRP": "6.52",
+      "Albumin": "3.62"
+     }
+    }
+   ],
+   "labOrder": [
+    "Hb",
+    "WBC",
+    "Plt",
+    "Urea",
+    "Creatinine",
+    "ALT",
+    "AST",
+    "Na",
+    "K",
+    "Amylase",
+    "Lipase",
+    "PT",
+    "INR",
+    "CRP",
+    "Albumin"
+   ],
+   "labRef": {
+    "Hb": "M 13–17.5 / F 12–15.5",
+    "WBC": "4–11",
+    "Plt": "150–400",
+    "Urea": "15–45",
+    "Creatinine": "0.6–1.2",
+    "ALT": "0–40 U/L",
+    "AST": "0–40 U/L",
+    "Na": "136–146",
+    "K": "3.5–5.1",
+    "Amylase": "30–110 U/L",
+    "Lipase": "0–60 U/L",
+    "PT": "11–13.5 sec",
+    "INR": "0.8–1.2",
+    "CRP": "< 5",
+    "Albumin": "3.5–5.0"
+   },
+   "orders": [],
+   "requested": [
+    "CBC, CRP",
+    "Na, K, Albumin",
+    "Virology on admission: HCV Ab positive."
+   ],
+   "missing": "sex, operation (no operation documented — still on conservative management), today's labs, orders (none stated this round), discharge plan.",
+   "discharge": null
+  },
+  {
+   "id": "p9",
+   "n": 9,
+   "ar": "أنور محمد",
+   "en": "Anwar Mohamed",
+   "age": 42,
+   "sex": "M",
+   "sexInferred": true,
+   "bed": "Recovery",
+   "location": "Recovery",
+   "status": "recovery",
+   "diagnosis": "FFF",
+   "admission": "Saturday (26/12/2026)",
+   "admissionDate": "2026-12-26",
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "",
+   "pshx": "",
+   "operative": [],
+   "imaging": [
+    {
+     "label": "CT report",
+     "text": "Grade II branching liver laceration, segment IV. Pancreatic head injury with a 3 cm intraparenchymal haematoma and non-enhancing area. Post-traumatic pancreatitis. Mild to moderate free intra-peritoneal fluid."
+    },
+    {
+     "label": "U/S 17/12",
+     "text": "Pancreatico-duodenal groove haematoma extending to the retro-pancreatic and retro-duodenal region, collectively about 9.6 x 5.6 x 8.7 cm, surrounded by serpentine vessels with altered colour flow directions — recommended CT angiography to exclude pseudo-aneurysm. Circumferential mural thickening of the 1st and 2nd parts of the duodenum. CBD average in caliber with few air foci. Small area of altered hepatic echogenicity with oedematous changes at the left lobe. Minimal right perinephric turbid fluid. Few enlarged reactive porta hepatis nodes, largest 18 x 8 mm. Minimal to mild free fluid, mainly pelvic. Minimal to mild left pleural effusion with basal left lung collapse."
+    }
+   ],
+   "rounds": [
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "BP 120/90, HR 100, Temp 37.2, SpO2 98% on RA",
+      "Abdomen": "Lax",
+      "Fever": "Temp 37.2",
+      "Vomiting": "No vomiting",
+      "Flatus": "Pass flatus",
+      "Stool": "Pass stool yesterday",
+      "Feeding": "Regular diet"
+     },
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "2026-12-17",
+     "values": {
+      "Hb": "11.1",
+      "WBC": "9",
+      "Plt": "233",
+      "ALT": "28",
+      "AST": "20",
+      "Creatinine": "0.5",
+      "Urea": "22",
+      "T. Bilirubin": "0.54",
+      "D. Bilirubin": "0.24"
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "values": {
+      "Hb": "11.5",
+      "WBC": "6.7",
+      "Plt": "309",
+      "ALT": "21",
+      "AST": "21",
+      "Amylase": "759",
+      "Lipase": "689",
+      "CRP": "33.8"
+     }
+    },
+    {
+     "date": "2026-12-28",
+     "values": {
+      "Amylase": "1210",
+      "Lipase": "827"
+     }
+    }
+   ],
+   "labOrder": [
+    "Hb",
+    "WBC",
+    "Plt",
+    "ALT",
+    "AST",
+    "Creatinine",
+    "Urea",
+    "T. Bilirubin",
+    "D. Bilirubin",
+    "Amylase",
+    "Lipase",
+    "CRP"
+   ],
+   "labRef": {
+    "Hb": "M 13–17.5 / F 12–15.5",
+    "WBC": "4–11",
+    "Plt": "150–400",
+    "ALT": "0–40 U/L",
+    "AST": "0–40 U/L",
+    "Creatinine": "0.6–1.2",
+    "Urea": "15–45",
+    "T. Bilirubin": "0.2–1.2",
+    "D. Bilirubin": "0–0.3",
+    "Amylase": "30–110 U/L",
+    "Lipase": "0–60 U/L",
+    "CRP": "< 5"
+   },
+   "orders": [],
+   "requested": [],
+   "missing": "sex, diagnosis (“FFF” written verbatim — expansion not stated), chief complaint, PMHx, PSHx, operative data, today's labs, orders (none stated this round), discharge plan.",
+   "discharge": null
+  },
+  {
+   "id": "p10",
+   "n": 10,
+   "ar": "محمود رمضان بدر",
+   "en": "Mahmoud Ramadan Badr",
+   "age": 3,
+   "sex": "M",
+   "sexInferred": true,
+   "bed": "Recovery",
+   "location": "Recovery",
+   "status": "recovery",
+   "diagnosis": "Old trauma (spleen trauma)",
+   "admission": "Saturday (26/12/2026)",
+   "admissionDate": "2026-12-26",
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "",
+   "pshx": "",
+   "operative": [],
+   "imaging": [
+    {
+     "label": "U/S Admission",
+     "text": "Limited study due to patient's crying. Minimal to mild free fluid all over the abdomen (max vertical depth 35 mm). Mid/lower zonal hyperechoic area about 4.5 x 3.5 cm with few other hypoechoic lesions — in view of trauma, features suggest splenic injury, likely contusion. Left pleural effusion. For triphasic CT and CT chest."
+    },
+    {
+     "label": "CT report",
+     "text": "Severe splenic injury in the form of shattered spleen with large intraparenchymal haematoma and mild to moderate free intra-peritoneal fluid — for follow up. Dilated bowel loops. Moderate left pleural fluid with basal lower lobe consolidative collapse."
+    }
+   ],
+   "rounds": [
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "HR 82, BP 110/70, Temp 36.5, SpO2 99% on RA",
+      "Abdomen": "Lax, minimal distension",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "Pass flatus",
+      "Stool": "Pass stool",
+      "Feeding": "Soft diet"
+     },
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "admission",
+     "values": {
+      "Hb": "8.7",
+      "WBC": "21.61",
+      "Plt": "336",
+      "Amylase": "9",
+      "Lipase": "16",
+      "ALT": "36",
+      "AST": "63",
+      "CRP": "281.94",
+      "Urea": "36",
+      "Creatinine": "0.34",
+      "Na": "138",
+      "K": "5.03",
+      "PT": "12.3",
+      "PC": "100",
+      "INR": "1.00",
+      "Control": "12.3",
+      "HIV Ab": "Negative",
+      "HBs Ag": "Negative",
+      "HCV Ab": "Negative"
+     }
+    }
+   ],
+   "labOrder": [
+    "Hb",
+    "WBC",
+    "Plt",
+    "Amylase",
+    "Lipase",
+    "ALT",
+    "AST",
+    "CRP",
+    "Urea",
+    "Creatinine",
+    "Na",
+    "K",
+    "PT",
+    "PC",
+    "INR",
+    "Control",
+    "HIV Ab",
+    "HBs Ag",
+    "HCV Ab"
+   ],
+   "labRef": {
+    "Hb": "M 13–17.5 / F 12–15.5",
+    "WBC": "4–11",
+    "Plt": "150–400",
+    "Amylase": "30–110 U/L",
+    "Lipase": "0–60 U/L",
+    "ALT": "0–40 U/L",
+    "AST": "0–40 U/L",
+    "CRP": "< 5",
+    "Urea": "15–45",
+    "Creatinine": "0.6–1.2",
+    "Na": "136–146",
+    "K": "3.5–5.1",
+    "PT": "11–13.5 sec",
+    "INR": "0.8–1.2"
+   },
+   "orders": [],
+   "requested": [
+    "CBC",
+    "Na, K"
+   ],
+   "missing": "sex, chief complaint, PMHx, PSHx, operative data (no operation documented), today's labs, orders (none stated this round), discharge plan.",
+   "discharge": null
+  },
+  {
+   "id": "p11",
+   "n": 11,
+   "ar": "صلاح شوقي",
+   "en": "Salah Shawky",
+   "age": 85,
+   "sex": "M",
+   "sexInferred": true,
+   "bed": "ICU — Second Care",
+   "location": "ICU — Second Care",
+   "status": "icu",
+   "diagnosis": "Exploration (perforated peptic ulcer)",
+   "admission": "Saturday (26/12/2026)",
+   "admissionDate": "2026-12-26",
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "",
+   "pshx": "",
+   "operative": [
+    "Under general anaesthesia, good sterilization of skin. Midline incision was done. Identification of a rent in the pylorus; omental patch was done, then closure of layers."
+   ],
+   "imaging": [],
+   "rounds": [
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Intubated (on fentanyl and dopamine)",
+      "BP/HR/Temp/SpO2": "BP 120/80, HR 73, Temp 37.2, SpO2 99% on ETT",
+      "Abdomen": "Lax",
+      "Fever": "Temp 37.2",
+      "Vomiting": "No vomiting",
+      "Stool": "No stool",
+      "Drain Output": "Right tubal drain removed",
+      "Notes": "Abdominal binder"
+     },
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "2026-12-23",
+     "values": {
+      "Hb": "11.2",
+      "WBC": "25",
+      "Plt": "234",
+      "CRP": "219",
+      "Procal": "5.28",
+      "Na": "141",
+      "K": "3",
+      "Mg": "1.9",
+      "Po4": "1.59",
+      "Ca": "8.01",
+      "Urea": "54",
+      "Creatinine": "0.86",
+      "ALT": "18",
+      "AST": "13",
+      "T. Bilirubin": "0.9",
+      "D. Bilirubin": "0.5",
+      "Albumin": "2.74",
+      "INR": "1.1"
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "values": {
+      "Hb": "11.3",
+      "WBC": "18.4",
+      "Plt": "240",
+      "CRP": "233",
+      "Na": "145",
+      "K": "2.8",
+      "Mg": "2.3",
+      "Po4": "2.2",
+      "Ca": "8.4",
+      "Urea": "62",
+      "Creatinine": "0.8",
+      "ALT": "23",
+      "AST": "40",
+      "T. Bilirubin": "0.7",
+      "D. Bilirubin": "0.4",
+      "Albumin": "2.5",
+      "INR": "1.4"
+     }
+    },
+    {
+     "date": "2026-12-28",
+     "values": {
+      "Hb": "10.5",
+      "WBC": "37",
+      "Plt": "245",
+      "CRP": "133",
+      "Na": "150",
+      "K": "3.6",
+      "Mg": "2.2",
+      "Po4": "2.6",
+      "Ca": "8.7",
+      "Urea": "111",
+      "Creatinine": "0.9",
+      "ALT": "23",
+      "AST": "40",
+      "T. Bilirubin": "0.7",
+      "D. Bilirubin": "0.4",
+      "Albumin": "2.1",
+      "INR": "1.4"
+     }
+    }
+   ],
+   "labOrder": [
+    "Hb",
+    "WBC",
+    "Plt",
+    "CRP",
+    "Procal",
+    "Na",
+    "K",
+    "Mg",
+    "Po4",
+    "Ca",
+    "Urea",
+    "Creatinine",
+    "ALT",
+    "AST",
+    "T. Bilirubin",
+    "D. Bilirubin",
+    "Albumin",
+    "INR"
+   ],
+   "labRef": {
+    "Hb": "M 13–17.5 / F 12–15.5",
+    "WBC": "4–11",
+    "Plt": "150–400",
+    "CRP": "< 5",
+    "Na": "136–146",
+    "K": "3.5–5.1",
+    "Mg": "1.7–2.2",
+    "Ca": "8.5–10.5",
+    "Urea": "15–45",
+    "Creatinine": "0.6–1.2",
+    "ALT": "0–40 U/L",
+    "AST": "0–40 U/L",
+    "T. Bilirubin": "0.2–1.2",
+    "D. Bilirubin": "0–0.3",
+    "Albumin": "3.5–5.0",
+    "INR": "0.8–1.2"
+   },
+   "orders": [
+    "Abdominal binder (حزام بطن)",
+    "Kleksan (كليكسان) 60 mg IV every 12 h",
+    "Glycerin suppository every 8 h",
+    "Gastrig (جاستريج) every 12 h",
+    "Meropenem + Levofloxacin (ميرونام ليڤوكسين)"
+   ],
+   "requested": [],
+   "missing": "sex, chief complaint, PMHx, PSHx, operation date, imaging, today's labs, discharge plan.",
+   "discharge": null
+  },
+  {
+   "id": "p12",
+   "n": 12,
+   "ar": "ميادة محمد",
+   "en": "Mayada Mohamed",
+   "age": 21,
+   "sex": "F",
+   "sexInferred": true,
+   "bed": "Discharged 29/12",
+   "location": "Discharged 29/12",
+   "status": "discharged",
+   "diagnosis": "Lap cholecystectomy",
+   "admission": "",
+   "admissionDate": null,
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "",
+   "pshx": "",
+   "operative": [],
+   "imaging": [],
+   "rounds": [
+    {
+     "date": "2026-12-28",
+     "session": "PM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "Vitally stable",
+      "Abdomen": "Lax, port site tenderness",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "No flatus",
+      "Stool": "No stool",
+      "Feeding": "Soft diet",
+      "Drain Output": "Drain traces serous"
+     },
+     "note": ""
+    },
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {},
+     "note": ""
+    }
+   ],
+   "labs": [],
+   "labOrder": [],
+   "labRef": {},
+   "orders": [],
+   "requested": [],
+   "missing": "sex, admission date, chief complaint, PMHx, PSHx, operative data, imaging, all labs, orders, and a 29/12 examination (only the discharge note was written that morning).",
+   "discharge": {
+    "date": "2026-12-29",
+    "note": "Discharged 29/12/2026 with improvement — general surgery OPD follow-up.\nخروج تحسن جراحة عامة والمتابعة بالعيادة الخارجية"
+   }
+  },
+  {
+   "id": "p13",
+   "n": 13,
+   "ar": "السيد محمد",
+   "en": "El-Sayed Mohamed",
+   "age": 67,
+   "sex": "M",
+   "sexInferred": true,
+   "bed": "Discharged 29/12",
+   "location": "Discharged 29/12",
+   "status": "discharged",
+   "diagnosis": "Right inguinal hernioplasty",
+   "admission": "",
+   "admissionDate": null,
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "",
+   "pshx": "",
+   "operative": [],
+   "imaging": [],
+   "rounds": [
+    {
+     "date": "2026-12-28",
+     "session": "PM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "Vitally stable",
+      "Abdomen": "Lax, tender wound site, no scrotal oedema",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "Passed flatus",
+      "Stool": "No stool",
+      "Feeding": "Soft diet",
+      "Drain Output": "Redivac traces serosanguinous",
+      "Notes": "Passed urine"
+     },
+     "note": ""
+    },
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {},
+     "note": ""
+    }
+   ],
+   "labs": [],
+   "labOrder": [],
+   "labRef": {},
+   "orders": [],
+   "requested": [],
+   "missing": "sex, admission date, chief complaint, PMHx, PSHx, operative data, imaging, all labs, orders, and a 29/12 examination (only the discharge note was written that morning).",
+   "discharge": {
+    "date": "2026-12-29",
+    "note": "Discharged 29/12/2026 with improvement — general surgery OPD follow-up.\nخروج تحسن جراحة عامة والمتابعة بالعيادة الخارجية"
+   }
+  },
+  {
+   "id": "p14",
+   "n": 14,
+   "ar": "مازن محمد",
+   "en": "Mazen Mohamed",
+   "age": 13,
+   "sex": "M",
+   "sexInferred": true,
+   "bed": "Discharged 29/12",
+   "location": "Discharged 29/12",
+   "status": "discharged",
+   "diagnosis": "RTA",
+   "admission": "Saturday (26/12/2026)",
+   "admissionDate": "2026-12-26",
+   "hospitalNo": "",
+   "opType": "",
+   "cc": "",
+   "pmhx": "",
+   "pshx": "",
+   "operative": [],
+   "imaging": [
+    {
+     "label": "U/S Admission",
+     "text": "Minimal intra-peritoneal free fluid."
+    }
+   ],
+   "rounds": [
+    {
+     "date": "2026-12-26",
+     "session": "AM",
+     "values": {
+      "Consciousness": "Fully conscious",
+      "BP/HR/Temp/SpO2": "Vitally stable",
+      "Abdomen": "Lax",
+      "Fever": "No fever",
+      "Vomiting": "No vomiting",
+      "Flatus": "Pass flatus",
+      "Stool": "No stool",
+      "Notes": "CT abdomen & pelvis with contrast done 26/12 — report awaited"
+     },
+     "note": ""
+    },
+    {
+     "date": "2026-12-29",
+     "session": "AM",
+     "values": {},
+     "note": ""
+    }
+   ],
+   "labs": [
+    {
+     "date": "admission",
+     "values": {
+      "Hb": "10.7",
+      "WBC": "8.5",
+      "Plt": "276",
+      "Urea": "18",
+      "Creatinine": "0.5",
+      "Na": "137",
+      "K": "4.4",
+      "ALT": "14",
+      "AST": "22",
+      "PT": "12.3",
+      "INR": "1"
+     }
+    }
+   ],
+   "labOrder": [
+    "Hb",
+    "WBC",
+    "Plt",
+    "Urea",
+    "Creatinine",
+    "Na",
+    "K",
+    "ALT",
+    "AST",
+    "PT",
+    "INR"
+   ],
+   "labRef": {
+    "Hb": "M 13–17.5 / F 12–15.5",
+    "WBC": "4–11",
+    "Plt": "150–400",
+    "Urea": "15–45",
+    "Creatinine": "0.6–1.2",
+    "Na": "136–146",
+    "K": "3.5–5.1",
+    "ALT": "0–40 U/L",
+    "AST": "0–40 U/L",
+    "PT": "11–13.5 sec",
+    "INR": "0.8–1.2"
+   },
+   "orders": [],
+   "requested": [],
+   "missing": "sex, chief complaint, PMHx, PSHx, operative data (no operation documented), CT report (never documented), today's labs, orders, and a 29/12 examination (only the discharge note was written that morning).",
+   "discharge": {
+    "date": "2026-12-29",
+    "note": "Discharged 29/12/2026 with improvement — general surgery OPD follow-up.\nخروج تحسن جراحة عامة والمتابعة بالعيادة الخارجية"
+   }
+  }
+ ]
+}

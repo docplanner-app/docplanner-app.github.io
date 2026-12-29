@@ -1,1 +1,1368 @@
-<!-- placeholder: real file uploaded next -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c3b45">
+<meta name="robots" content="noindex,nofollow">
+<title>متابعة عنبر الجراحة — Surgery Ward Tracker</title>
+<style>
+:root{
+  --bg:#eef2f4; --surface:#ffffff; --surface2:#f7fafb;
+  --ink:#0e1f26; --ink2:#33454e; --muted:#6b7f89; --line:#dde6ea;
+  --accent:#0d6e7a; --accent-d:#0a5560; --accent-soft:#e6f2f4;
+  --active:#1d6fd6; --recovery:#b5730b; --icu:#c8322b; --discharged:#78868e;
+  --danger:#c8322b; --warn:#b5730b;
+  --r:14px; --shadow:0 1px 2px rgba(14,31,38,.05),0 6px 18px -12px rgba(14,31,38,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-size:14px; line-height:1.55;
+  font-family:"Noto Sans Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:28px}
+button{font-family:inherit}
+h1,h2,h3,p{margin:0}
+
+/* ---------- app bar ---------- */
+.appbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
+  padding:12px 14px 11px;color:#fff;
+  background:linear-gradient(160deg,#0e4650 0%,#0a343c 100%);
+  box-shadow:0 2px 10px rgba(8,34,39,.28);
+}
+.bar-main{flex:1;min-width:0}
+.bar-title{font-size:16.5px;font-weight:700;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-sub{font-size:11px;color:rgba(255,255,255,.72);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{
+  flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.09);color:#fff;font-size:17px;line-height:1;display:flex;
+  align-items:center;justify-content:center;cursor:pointer;padding:0;
+}
+.icon-btn:active{background:rgba(255,255,255,.2)}
+.icon-btn.plus{font-size:21px;font-weight:400}
+
+/* ---------- page ---------- */
+.page{padding:12px 12px 4px}
+.toolbar{padding:12px 12px 2px}
+.search{position:relative}
+.search input{
+  width:100%;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);
+  padding:0 36px 0 12px;font-size:13.5px;color:var(--ink);font-family:inherit;
+  box-shadow:var(--shadow);
+}
+.search input::placeholder{color:#93a5ad}
+.search .mag{position:absolute;inset-inline-start:11px;top:50%;transform:translateY(-50%);color:#93a5ad;font-size:14px;pointer-events:none}
+.search .clr{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:#93a5ad;font-size:16px;padding:4px 6px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 2px 4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+  border-radius:999px;padding:5px 9px;font-size:11.5px;cursor:pointer;display:flex;align-items:center;gap:5px;
+}
+.chip .n{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on .n{color:rgba(255,255,255,.75)}
+.chip .d{width:6px;height:6px;border-radius:50%}
+.d-active{background:var(--active)} .d-recovery{background:var(--recovery)}
+.d-icu{background:var(--icu)} .d-discharged{background:var(--discharged)}
+
+/* ---------- patient cards ---------- */
+.list{padding:8px 12px 0;display:flex;flex-direction:column;gap:9px}
+.pt{
+  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:12px 13px 11px;box-shadow:var(--shadow);cursor:pointer;overflow:hidden;
+}
+.pt::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--discharged)}
+.pt.st-active::before{background:var(--active)}
+.pt.st-recovery::before{background:var(--recovery)}
+.pt.st-icu::before{background:var(--icu)}
+.pt.st-discharged{background:#f4f6f7;color:var(--ink2)}
+.pt.st-discharged .ar{color:#5d6d75}
+.pt-top{display:flex;align-items:flex-start;gap:8px}
+.pt-name{flex:1;min-width:0}
+.pt-name .ar{font-size:15.5px;font-weight:700;line-height:1.35}
+.pt-name .en{font-size:11.5px;color:var(--muted);direction:ltr;text-align:start;margin-top:1px}
+.pill{
+  flex:0 0 auto;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;
+  border:1px solid transparent;white-space:nowrap;
+}
+.pill-active{background:#e8f0fd;color:var(--active);border-color:#d3e2fb}
+.pill-recovery{background:#fdf3e2;color:var(--recovery);border-color:#f6e3c4}
+.pill-icu{background:#fdecea;color:var(--icu);border-color:#f8d6d3}
+.pill-discharged{background:#eceff1;color:var(--discharged);border-color:#dfe5e8}
+.pt-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px;font-size:11.5px;color:var(--ink2)}
+.pt-meta .sep{color:#c3ced4}
+.pt-dx{
+  margin-top:6px;font-size:12.5px;color:var(--ink2);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.pt-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted)}
+.pt-foot .lr{display:flex;align-items:center;gap:5px}
+.pt-foot b{color:var(--ink2);font-weight:600}
+.chev{color:#b6c3c9;font-size:15px}
+.empty-state{text-align:center;color:var(--muted);font-size:13px;padding:40px 20px}
+
+/* ---------- cards & sections ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+.card.pad{padding:12px 13px}
+.card-h{display:flex;align-items:center;gap:8px;padding:10px 13px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.card-h h2{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:.1px}
+.card-h .hint{margin-inline-start:auto;font-size:10.5px;color:var(--muted);font-weight:400}
+.card-h::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--accent);flex:0 0 auto}
+.card-b{padding:11px 13px}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:4px 10px;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--muted);font-size:11.5px}
+.kv .v{color:var(--ink);word-break:break-word}
+.kv .v.dash{color:#b0bec4}
+.mono-en{direction:ltr;text-align:start;display:block}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#roundForm,#labsForm,#ptForm{padding-bottom:76px}
+
+/* ---------- hero ---------- */
+.hero{padding:13px}
+.hero-top{display:flex;align-items:center;gap:8px}
+.hero-loc{font-size:11.5px;color:var(--muted);margin-inline-start:auto}
+.hero-dx{margin-top:8px;font-size:14px;font-weight:600;line-height:1.45;color:var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:11px}
+.hero-grid .cell{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:6px 9px}
+.hero-grid .cell > span{display:block;font-size:10px;color:var(--muted)}
+.hero-grid .cell b{font-size:12.5px;font-weight:600;color:var(--ink);display:block;margin-top:1px;word-break:break-word}
+.hero-actions{display:flex;gap:7px;margin-top:12px}
+.btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;
+  padding:9px 12px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;
+  align-items:center;justify-content:center;gap:6px;flex:1;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:active{background:var(--accent-d)}
+.btn.danger{background:#fdecea;border-color:#f6d5d2;color:var(--danger)}
+.btn.block{width:100%}
+.btn.sm{padding:5px 10px;font-size:11px;flex:0 0 auto;border-radius:8px;background:var(--accent-soft);border-color:#cfe4e7;color:var(--accent-d)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:11.5px}
+table.tbl th,table.tbl td{
+  padding:7px 9px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;white-space:nowrap;
+}
+table.tbl thead th{
+  background:var(--surface2);font-size:10.5px;font-weight:700;color:var(--muted);
+  position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line);
+}
+table.tbl tbody tr:last-child td{border-bottom:0}
+table.tbl th.lbl,table.tbl td.lbl{
+  position:sticky;inset-inline-start:0;background:var(--surface);z-index:2;
+  border-inline-end:1px solid var(--line);min-width:112px;max-width:126px;white-space:normal;
+  font-weight:600;color:var(--ink2);font-size:11px;line-height:1.35;
+}
+table.tbl thead th.lbl{z-index:4;background:var(--surface2);color:var(--ink2)}
+table.tbl td.lbl .en{display:block;font-weight:600;color:var(--ink)}
+table.tbl td.lbl .ar{display:block;font-size:9.5px;color:var(--muted);font-weight:400;margin-top:1px}
+table.tbl td.val{min-width:96px;max-width:190px;white-space:normal;color:var(--ink2)}
+table.tbl td.val.dash{color:#c0ccd1}
+table.tbl td.val.note{font-style:normal;color:var(--ink2)}
+.ab{color:var(--danger)!important;font-weight:700}
+.ab .arw{font-size:9px;vertical-align:super;margin-inline-start:1px}
+.ref{display:block;font-size:9.5px;color:var(--muted);font-weight:400;margin-top:1px;white-space:nowrap}
+.lab-name{font-weight:600;color:var(--ink);display:block}
+
+/* ---------- orders / missing ---------- */
+.olist{list-style:none;margin:0;padding:0}
+.olist li{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12.5px;color:var(--ink2)}
+.olist li:last-child{border-bottom:0}
+.olist li::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:7px}
+.olist li .ord{direction:ltr;text-align:right;flex:1;min-width:0}
+.req li::before{background:var(--warn)}
+.sub-h{font-size:10.5px;color:var(--muted);font-weight:700;margin:8px 0 2px}
+.missing{
+  border:1px solid #f2e0bd;background:#fdf8ec;border-radius:var(--r);padding:10px 12px;
+  font-size:12px;color:#7a5a13;line-height:1.5;margin-bottom:10px;display:flex;gap:8px;
+}
+.missing .ic{flex:0 0 auto;font-size:13px}
+.missing b{display:block;font-size:11px;color:#8a6516;margin-bottom:2px}
+
+/* ---------- forms ---------- */
+.fld{display:block;margin-bottom:10px}
+.fld > span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.fld input,.fld select,.fld textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+  padding:9px 10px;font-size:13px;color:var(--ink);font-family:inherit;outline:none;
+}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(13,110,122,.12)}
+.fld textarea{resize:vertical;min-height:64px;line-height:1.5}
+.fld .en{direction:ltr;text-align:start}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{flex:1;border:0;background:transparent;padding:9px 0;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+.save-bar{position:sticky;bottom:0;padding:10px 12px 14px;background:linear-gradient(180deg,rgba(238,242,244,0),var(--bg) 38%)}
+.save-bar .btn{padding:12px;font-size:13.5px;border-radius:12px}
+.note-line{font-size:11px;color:var(--muted);margin:-2px 0 10px}
+.lr{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+.lr:last-child{border-bottom:0}
+.lr .ln{font-size:12px;font-weight:600;color:var(--ink)}
+.lr .lr-ref{font-size:9.5px;color:var(--muted);display:block;font-weight:400;margin-top:1px}
+.lr input{border:1px solid var(--line);border-radius:9px;padding:7px 8px;font-size:12.5px;width:100%;font-family:inherit;text-align:center;direction:ltr;outline:none}
+.lr input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(13,110,122,.14)}
+.lr input.ab{border-color:#e9a9a4;background:#fdf1f0}
+.legend{display:flex;gap:6px;align-items:center;font-size:10.5px;color:var(--muted);margin-top:8px}
+.legend .sw{width:9px;height:9px;border-radius:2px;background:#fdf1f0;border:1px solid #e9a9a4}
+
+/* ---------- sheet / modal ---------- */
+.backdrop{position:fixed;inset:0;background:rgba(9,28,33,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{
+  width:100%;max-width:430px;background:var(--surface);border-radius:18px 18px 0 0;padding:16px 15px 20px;
+  animation:up .18s ease-out;max-height:88vh;overflow:auto;
+}
+@keyframes up{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h3{font-size:14.5px;font-weight:700;margin-bottom:4px}
+.sheet p.s{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.sheet .acts{display:flex;gap:8px;margin-top:14px}
+.menu-item{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+.menu-item:last-child{border-bottom:0}
+.menu-item .ic{width:22px;text-align:center;color:var(--accent)}
+.menu-item .desc{font-size:10.5px;color:var(--muted);display:block;margin-top:1px}
+.toast{
+  position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:88%;
+  background:#0e2f35;color:#fff;font-size:12.5px;padding:9px 15px;border-radius:999px;z-index:90;
+  box-shadow:0 8px 22px rgba(9,28,33,.35);animation:up .18s ease-out;
+}
+.banner{
+  margin:0 12px 4px;background:#fdf8ec;border:1px solid #f2e0bd;color:#7a5a13;border-radius:11px;
+  padding:8px 11px;font-size:11px;display:flex;gap:8px;align-items:flex-start;
+}
+.banner button{margin-inline-start:auto;border:0;background:none;color:#8a6516;font-size:14px;cursor:pointer;padding:0 2px}
+.hidden{display:none!important}
+.tag,.hero-grid .cell .tag{display:inline-block;font-size:9px;line-height:1.4;padding:1px 5px;border-radius:5px;background:#eef3f5;
+  color:#6b7f89;border:1px solid #e0e8eb;margin-inline-start:5px;vertical-align:middle;font-weight:600}
+
+/* ---------- lock screen ---------- */
+.lock{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 22px;
+  background:radial-gradient(120% 80% at 80% 0%,#12545f 0%,#0b3a43 45%,#06232a 100%);color:#fff}
+.lock-mark{width:62px;height:62px;border-radius:17px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.lock h1{font-size:21px;font-weight:700;line-height:1.3}
+.lock-sub{font-size:11.5px;color:rgba(255,255,255,.55);margin-top:5px;direction:ltr;text-align:right;letter-spacing:.4px}
+.lock form{margin-top:26px}
+.lock .fld > span{color:rgba(255,255,255,.72);font-size:11.5px}
+.lock .fld input{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);color:#fff;
+  padding:13px 12px;font-size:15px;letter-spacing:1.5px;border-radius:12px}
+.lock .fld input:focus{border-color:#3fc3d4;box-shadow:0 0 0 3px rgba(63,195,212,.18);background:rgba(255,255,255,.12)}
+.lock .fld input::placeholder{color:rgba(255,255,255,.3);letter-spacing:2px}
+.lock .btn.primary{background:#14a3b8;border-color:#14a3b8;padding:13px;font-size:14.5px;border-radius:12px;margin-top:2px}
+.lock-err{margin-top:11px;background:rgba(220,80,70,.16);border:1px solid rgba(220,80,70,.42);
+  color:#ffcac5;font-size:12px;padding:8px 11px;border-radius:10px}
+.lock-foot{margin-top:24px;font-size:11px;color:rgba(255,255,255,.45);line-height:1.7}
+.pw-wrap{position:relative}
+.pw-eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);border:0;background:none;
+  color:rgba(255,255,255,.55);font-size:11px;cursor:pointer;padding:8px 10px}
+
+/* ---------- sync notice ---------- */
+.notice{margin:10px 12px 0;display:flex;gap:9px;align-items:flex-start;background:#e9f7f2;
+  border:1px solid #bee4d6;border-radius:12px;padding:9px 11px;color:#12604d;cursor:pointer}
+.notice b{display:block;font-size:12.5px;font-weight:700}
+.notice em{font-style:normal;font-size:11px;color:#3d7c6b;display:block;margin-top:1px}
+.notice .ndot{width:8px;height:8px;border-radius:50%;background:#16a34a;margin-top:5px;flex:0 0 auto;
+  box-shadow:0 0 0 3px rgba(22,163,74,.16)}
+.notice .nx{margin-inline-start:auto;color:#63978a;font-size:12px;align-self:center}
+.fresh{display:flex;align-items:center;gap:7px;margin:0 12px 8px;padding:7px 11px;border-radius:11px;
+  background:#e9f1f3;color:#2b4b55;font-size:11.5px;line-height:1.3}
+.fresh b{font-weight:600;font-variant-numeric:tabular-nums}
+.fresh .fd{width:7px;height:7px;border-radius:50%;background:#1f9d55;flex:0 0 auto}
+.fresh .fd.off{background:#d9a12b}
+.fresh .foff{margin-inline-start:auto;font-size:10.5px;font-weight:600;color:#8a5a00;background:#fdf0d8;
+  border-radius:7px;padding:2px 7px}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<div id="sheetRoot"></div>
+<script id="payloadScript">window.__SEED__={"app":"surgery-ward","version":0,"updatedAt":"2026-12-29T22:13:29+02:00","roundDate":"2026-12-29","roundName":"Morning Round (AM)","patients":[{"id":"p1","n":1,"ar":"عزيزة شوقي","en":"Aziza Shawky","age":52,"sex":"F","sexInferred":true,"bed":"Department","location":"Department","status":"active","diagnosis":"Sigmoid cancer — Sigmoidectomy (resection and anastomosis)","admission":"Saturday (26/12/2026)","admissionDate":"2026-12-26","hospitalNo":"","opType":"","cc":"","pmhx":"","pshx":"","operative":[],"imaging":[],"rounds":[{"date":"2026-12-29","session":"AM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"Vitally stable","Abdomen":"Lax, tender wound site","Fever":"No fever","Vomiting":"No vomiting","Flatus":"Pass flatus","Stool":"No stool","Feeding":"NPO","Drain Output":"Rt tubal drain 200 cc serosanguinous; subcutaneous 50 cc serosanguinous — both emptied"},"note":""}],"labs":[{"date":"2026-12-23","values":{"Hb":"9.7","WBC":"7.24","Plt":"272","ALT":"6.0","AST":"10.0","Albumin":"3.04","CRP":"23.29","Urea":"22.60","Creatinine":"0.41","Na":"139.0","K":"4.00","PT":"12.3","INR":"1.00"}},{"date":"2026-12-28","values":{"Hb":"11.6","WBC":"18.4","Plt":"273","Albumin":"3.3","CRP":"176","Na":"144","K":"4"}}],"labOrder":["Hb","WBC","Plt","ALT","AST","Albumin","CRP","Urea","Creatinine","Na","K","PT","INR"],"labRef":{"Hb":"M 13–17.5 / F 12–15.5","WBC":"4–11","Plt":"150–400","ALT":"0–40 U/L","AST":"0–40 U/L","Albumin":"3.5–5.0","CRP":"< 5","Urea":"15–45","Creatinine":"0.6–1.2","Na":"136–146","K":"3.5–5.1","PT":"11–13.5 sec","INR":"0.8–1.2"},"orders":["Kleksan (كلكسان) 40 mg IV every 24 h"],"requested":[],"missing":"sex, admission date, chief complaint, PMHx, PSHx, operative data (no OD in any round — the round names the operation only), imaging, today's labs, discharge plan.","discharge":null},{"id":"p2","n":2,"ar":"سالم نجيب","en":"Salem Naguib","age":48,"sex":"M","sexInferred":true,"bed":"Department","location":"Department","status":"active","diagnosis":"MVO — porto-mesenteric venous thrombosis","admission":"Wednesday (23/12/2026)","admissionDate":"2026-12-23","hospitalNo":"","opType":"","cc":"Abdominal pain, nausea and constipation since 1 day","pmhx":"Liver cirrhosis","pshx":"Splenectomy (since 25 years)","operative":[],"imaging":[{"label":"U/S Admission","text":"Colonic gaseous distention, with fecal matter overloading (partial impaction), with mildly dilated small bowel loops proximal to it — ? 2ry intestinal ileus rather than obstructive bowel changes at scanning time, for clinical correlation / follow up. PV is average in caliber (12.5 mm), shows partial peripheral non-occlusive old thrombotic changes, also extending to the distal part of the SMV (?? non-occlusive old thrombotic changes). Patent normal biphasic flow SMA."},{"label":"CT abdomen & pelvis with IV contrast (report)","text":"Acute partial to near total thrombosis along the porto-mesenteric axis, involving the portal vein and the visualized course of the superior mesenteric vein and its tributaries. Associated with diffuse mural thickening of the jejunal and some ileal loops (mid abdomen and left lower quadrant) with edematous changes, no mural air loculi or obstructive changes; diffuse permeation of the mesenteric fat; mild intra-peritoneal free fluid at the pelvis. Features suggest sequelae of small bowel venous ischaemic changes secondary to the portal and superior mesenteric venous thrombosis."}],"rounds":[{"date":"2026-12-29","session":"AM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"Vitally stable","Abdomen":"Lax, tender upper abdomen","Fever":"No fever","Vomiting":"No vomiting","Flatus":"Pass flatus","Stool":"Pass stool","Feeding":"Regular diet","Notes":"CT report received — see Imaging"},"note":""}],"labs":[{"date":"admission","values":{"Hb":"13.3","WBC":"8.40","Plt":"488","ALT":"25.0","AST":"15.0","Albumin":"3.81","CRP":"161.73","Urea":"31.30","Creatinine":"0.64","Na":"138.0","K":"3.99","PT":"14.5","INR":"1.28"}},{"date":"2026-12-25","values":{"Hb":"13.3","WBC":"9.64","Plt":"591","CRP":"197.3"}}],"labOrder":["Hb","WBC","Plt","ALT","AST","Albumin","CRP","Urea","Creatinine","Na","K","PT","INR"],"labRef":{"Hb":"M 13–17.5 / F 12–15.5","WBC":"4–11","Plt":"150–400","ALT":"0–40 U/L","AST":"0–40 U/L","Albumin":"3.5–5.0","CRP":"< 5","Urea":"15–45","Creatinine":"0.6–1.2","Na":"136–146","K":"3.5–5.1","PT":"11–13.5 sec","INR":"0.8–1.2"},"orders":["Kleksan (كليكسان) 60 mg IV every 12 h","Trental (ترينتال) every 12 h"],"requested":[],"missing":"sex, operative data (managed conservatively — no operation documented), today's labs, discharge plan.","discharge":null},{"id":"p3","n":3,"ar":"فرحة عبدالحي","en":"Farha Abd El-Hay","age":50,"sex":"F","sexInferred":true,"bed":"Department","location":"Department","status":"active","diagnosis":"Open cholecystectomy","admission":"","admissionDate":null,"hospitalNo":"","opType":"","cc":"","pmhx":"","pshx":"","operative":["Under general anaesthesia, good sterilization of skin. Kocher incision was done. Iatrogenic trauma of colon and primary repair was done. Cholecystectomy was done and insertion of rubber drain."],"imaging":[],"rounds":[{"date":"2026-12-29","session":"AM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"Vitally stable","Abdomen":"Lax, tender wound site","Fever":"No fever","Vomiting":"No vomiting","Flatus":"Pass flatus","Stool":"Pass stool yesterday","Feeding":"Regular diet","Drain Output":"Rubber drain soaked serosanguinous"},"note":""}],"labs":[{"date":"2026-12-24","values":{"Hb":"11.8","WBC":"6.6","Plt":"216","Albumin":"3.78","CRP":"216","Na":"143","K":"3.7"}}],"labOrder":["Hb","WBC","Plt","Albumin","CRP","Na","K"],"labRef":{"Hb":"M 13–17.5 / F 12–15.5","WBC":"4–11","Plt":"150–400","Albumin":"3.5–5.0","CRP":"< 5","Na":"136–146","K":"3.5–5.1"},"orders":["Kleksan (كليكسان) 60 mg IV every 12 h"],"requested":[],"missing":"sex, admission date, chief complaint, PMHx, PSHx, operation date, imaging, today's labs, discharge plan.","discharge":null},{"id":"p4","n":4,"ar":"مديحة عبدالدايم","en":"Madiha Abd El-Dayem","age":52,"sex":"F","sexInferred":true,"bed":"Department","location":"Department","status":"active","diagnosis":"Paraumbilical hernioplasty","admission":"","admissionDate":null,"hospitalNo":"","opType":"","cc":"","pmhx":"","pshx":"","operative":["Under spinal anaesthesia, good sterilization of skin. Debridement of dead tissue, insertion of tubal drain, and closure by secondary sutures."],"imaging":[],"rounds":[{"date":"2026-12-29","session":"AM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"Vitally stable","Abdomen":"Lax, tender wound site","Fever":"No fever","Vomiting":"No vomiting","Flatus":"Pass flatus","Stool":"Pass stool","Feeding":"Regular diet","Drain Output":"Tubal drain 200 cc turbid serous — emptied","Notes":"Wound culture: no growth"},"note":""}],"labs":[{"date":"2026-12-17","values":{"ALT":"18","AST":"51","CRP":"78","Albumin":"2.95","Creatinine":"0.87","Urea":"32","Na":"137","K":"4.2","T. Bilirubin":"0.97","D. Bilirubin":"0.15","INR":"1.0","PT":"14"}}],"labOrder":["ALT","AST","CRP","Albumin","Creatinine","Urea","Na","K","T. Bilirubin","D. Bilirubin","INR","PT"],"labRef":{"ALT":"0–40 U/L","AST":"0–40 U/L","CRP":"< 5","Albumin":"3.5–5.0","Creatinine":"0.6–1.2","Urea":"15–45","Na":"136–146","K":"3.5–5.1","T. Bilirubin":"0.2–1.2","D. Bilirubin":"0–0.3","INR":"0.8–1.2","PT":"11–13.5 sec"},"orders":[],"requested":[],"missing":"sex, admission date, chief complaint, PMHx, PSHx, operation date, imaging, today's labs, orders (none stated this round), discharge plan.","discharge":null},{"id":"p5","n":5,"ar":"هند صبحي","en":"Hend Sobhy","age":33,"sex":"F","sexInferred":true,"bed":"Department","location":"Department","status":"active","diagnosis":"Exploration (resection and anastomosis + adhesiolysis)","admission":"Saturday (26/12/2026)","admissionDate":"2026-12-26","hospitalNo":"","opType":"","cc":"","pmhx":"","pshx":"","operative":["Midline incision. Formal exploration. Extensive adhesions. Adhesiolysis was done. Identification of dilated ileal segment with perforation. Resection anastomosis of 40 cm ileal loop about 1 metre from the ileocaecal valve. Insertion of tubal drains at pelvis and Morrison's pouch."],"imaging":[],"rounds":[{"date":"2026-12-29","session":"AM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"Vitally stable","Abdomen":"Lax, tender wound site","Fever":"No fever","Vomiting":"No vomiting","Flatus":"Pass flatus","Stool":"Pass stool","Feeding":"Regular diet","Drain Output":"Morrison's drain empty; pelvic drain traces serosanguinous"},"note":""}],"labs":[{"date":"2026-12-22","values":{"Hb":"10.1","WBC":"4.29","Plt":"155","CRP":"188.72","Na":"136.0","K":"3.04"}},{"date":"2026-12-25","values":{"Hb":"10.9","WBC":"12.04","Plt":"168","CRP":"382.5","K":"2.71"}},{"date":"2026-12-28","values":{"Hb":"9.8","WBC":"7.39","Plt":"236","CRP":"76.75","Na":"137.0","K":"3.36"}}],"labOrder":["Hb","WBC","Plt","CRP","Na","K"],"labRef":{"Hb":"M 13–17.5 / F 12–15.5","WBC":"4–11","Plt":"150–400","CRP":"< 5","Na":"136–146","K":"3.5–5.1"},"orders":["Gastrig (جاستريج) every 8 h","Aminoliban (امينو ليبان) 1/24 h"],"requested":[],"missing":"sex, chief complaint, PMHx, PSHx, operation date, imaging, today's labs, discharge plan.","discharge":null},{"id":"p6","n":6,"ar":"علي ابراهيم موسي","en":"Ali Ibrahim Moussa","age":29,"sex":"M","sexInferred":true,"bed":"Department","location":"Department","status":"active","diagnosis":"Incarcerated diaphragmatic hernia","admission":"Saturday (26/12/2026)","admissionDate":"2026-12-26","hospitalNo":"","opType":"","cc":"","pmhx":"Free","pshx":"Free (PMH / PMS recorded as free)","operative":["Formal exploration. Identification of left diaphragmatic hernia containing a loop of transverse colon. Reduction of content. Viable bowel loops. Identification of small iatrogenic injury in transverse colon (direct repair). Direct closure of a 4 cm diaphragmatic defect. Insertion of left tubal drain perisplenic and right Morrison drain."],"imaging":[{"label":"U/S Admission","text":"A single bowel loop is seen dilated mainly at the left lumbar and iliac fossa regions, measuring up to 30 mm, showing sluggish peristalsis and to-and-fro movement. Mild colonic gaseous distension."}],"rounds":[{"date":"2026-12-29","session":"AM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"Vitally stable","Abdomen":"Lax, tender wound site","Fever":"No fever","Vomiting":"No vomiting","Flatus":"No flatus","Stool":"No stool","Feeding":"NPO","Drain Output":"Morrison drain traces serosanguinous; left drain traces serosanguinous","Ryle":"Empty"},"note":""}],"labs":[{"date":"admission","values":{"Hb":"14.0","Hct":"40.9","Plt":"337","WBC":"13.97","PT":"12.3","INR":"1","Amylase":"21","ALT":"21","Lipase":"21","AST":"58","Albumin":"4.15","CRP":"30.2","Urea":"19.2","Creatinine":"0.82","Na":"143","K":"4.64","HIV Ab":"Negative","HBs Ag":"Negative","HCV Ab":"Negative"}}],"labOrder":["Hb","Hct","Plt","WBC","PT","INR","Amylase","ALT","Lipase","AST","Albumin","CRP","Urea","Creatinine","Na","K","HIV Ab","HBs Ag","HCV Ab"],"labRef":{"Hb":"M 13–17.5 / F 12–15.5","Plt":"150–400","WBC":"4–11","PT":"11–13.5 sec","INR":"0.8–1.2","Amylase":"30–110 U/L","ALT":"0–40 U/L","Lipase":"0–60 U/L","AST":"0–40 U/L","Albumin":"3.5–5.0","CRP":"< 5","Urea":"15–45","Creatinine":"0.6–1.2","Na":"136–146","K":"3.5–5.1"},"orders":[],"requested":[],"missing":"sex, chief complaint, operation date, CT report (booked 26/12, report never documented), today's labs, orders (none stated this round), discharge plan.","discharge":null},{"id":"p7","n":7,"ar":"محمد جمعة","en":"Mohamed Gomaa","age":38,"sex":"M","sexInferred":true,"bed":"Department","location":"Department","status":"active","diagnosis":"Post appendectomy collection","admission":"Saturday (26/12/2026)","admissionDate":"2026-12-26","hospitalNo":"","opType":"","cc":"","pmhx":"","pshx":"","operative":[],"imaging":[{"label":"U/S Admission","text":"Evidence of retro-caecal large amount of intra-peritoneal loculated turbid fluid collection, averaging roughly 8 x 5 x 5.4 cm (115 cc), with congested surrounding fat planes and minimal free fluid at the right pelvic cavity — suggestive of infected collection (abscess) versus haematoma with superadded infection. No anterior parietal wall collection. No obstructive bowel changes."},{"label":"U/S 29/12","text":"No significant collection at scan time. Catheter seen in place for follow up."}],"rounds":[{"date":"2026-12-29","session":"AM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"Vitally stable","Abdomen":"Lax, tender right iliac fossa","Fever":"No fever","Vomiting":"No vomiting","Flatus":"Pass flatus","Stool":"Pass stool","Feeding":"Soft diet started","Drain Output":"Pigtail 200 cc turbid serosanguinous — emptied","Notes":"US today: no significant collection"},"note":""}],"labs":[{"date":"admission","values":{"Hb":"14.5","WBC":"14.16","Plt":"337","CRP":"354.05","ALT":"55","AST":"38","Albumin":"3.69","Urea":"35.7","Creatinine":"1.16","Na":"136","K":"3.96"}},{"date":"2026-12-28","values":{"Hb":"13.5","WBC":"15.26","Plt":"282","CRP":"363.30","Albumin":"3.17"}}],"labOrder":["Hb","WBC","Plt","CRP","ALT","AST","Albumin","Urea","Creatinine","Na","K"],"labRef":{"Hb":"M 13–17.5 / F 12–15.5","WBC":"4–11","Plt":"150–400","CRP":"< 5","ALT":"0–40 U/L","AST":"0–40 U/L","Albumin":"3.5–5.0","Urea":"15–45","Creatinine":"0.6–1.2","Na":"136–146","K":"3.5–5.1"},"orders":[],"requested":[],"missing":"sex, chief complaint, PMHx, PSHx, index operation (appendicectomy done elsewhere — no OD documented), today's labs, orders (none stated this round), discharge plan.","discharge":null},{"id":"p8","n":8,"ar":"خضرة محمود","en":"Khadra Mahmoud","age":62,"sex":"F","sexInferred":true,"bed":"Department","location":"Department","status":"active","diagnosis":"Acute abdomen (IO)","admission":"Saturday (26/12/2026)","admissionDate":"2026-12-26","hospitalNo":"","opType":"","cc":"Abdominal pain, nausea, anorexia, vomiting since 5 days","pmhx":"Free","pshx":"Hernioplasty 15 days ago","operative":[],"imaging":[{"label":"U/S Admission","text":"Multiple dilated small bowel loops up to 4 cm with mild interloop free fluid, sluggish peristalsis, preserved wall vascularity. Non-dilated loop at the left iliac fossa with thick edematous wall, ?? transitional zone ?? early ischaemic changes. Impression: small bowel obstruction, for CECT. Patent main mesenteric vessels."},{"label":"CT abdomen & pelvis with contrast","text":"Dilated distal jejunal and proximal ileal loops (up to 4.8 cm) showing multiple air-fluid levels. Transitional zone at the pelvic region with related small bowel faeces sign. Totally collapsed distal ileum and partially collapsed colon. Mild to moderate free intra-peritoneal fluid. Features suggest small bowel obstruction, likely adhesive — for clinical correlation."}],"rounds":[{"date":"2026-12-29","session":"AM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"Vitally stable","Abdomen":"Lax, mild distension","Fever":"No fever","Vomiting":"No vomiting","Flatus":"Pass flatus","Stool":"Small amount yesterday","Feeding":"NPO","Ryle":"Removed","Notes":"CT report received — see Imaging"},"note":""}],"labs":[{"date":"admission","values":{"Hb":"11.3","WBC":"8.56","Plt":"317","Urea":"23.3","Creatinine":"0.58","ALT":"14","AST":"14","Na":"136","K":"4.07","Amylase":"8","Lipase":"10","PT":"12.3","INR":"1.00","CRP":"10.47"}},{"date":"2026-12-27","values":{"Hb":"11.2","WBC":"9.10","Plt":"242","Na":"135.0","K":"4.14","CRP":"6.52","Albumin":"3.62"}}],"labOrder":["Hb","WBC","Plt","Urea","Creatinine","ALT","AST","Na","K","Amylase","Lipase","PT","INR","CRP","Albumin"],"labRef":{"Hb":"M 13–17.5 / F 12–15.5","WBC":"4–11","Plt":"150–400","Urea":"15–45","Creatinine":"0.6–1.2","ALT":"0–40 U/L","AST":"0–40 U/L","Na":"136–146","K":"3.5–5.1","Amylase":"30–110 U/L","Lipase":"0–60 U/L","PT":"11–13.5 sec","INR":"0.8–1.2","CRP":"< 5","Albumin":"3.5–5.0"},"orders":[],"requested":["CBC, CRP","Na, K, Albumin","Virology on admission: HCV Ab positive."],"missing":"sex, operation (no operation documented — still on conservative management), today's labs, orders (none stated this round), discharge plan.","discharge":null},{"id":"p9","n":9,"ar":"أنور محمد","en":"Anwar Mohamed","age":42,"sex":"M","sexInferred":true,"bed":"Recovery","location":"Recovery","status":"recovery","diagnosis":"FFF","admission":"Saturday (26/12/2026)","admissionDate":"2026-12-26","hospitalNo":"","opType":"","cc":"","pmhx":"","pshx":"","operative":[],"imaging":[{"label":"CT report","text":"Grade II branching liver laceration, segment IV. Pancreatic head injury with a 3 cm intraparenchymal haematoma and non-enhancing area. Post-traumatic pancreatitis. Mild to moderate free intra-peritoneal fluid."},{"label":"U/S 17/12","text":"Pancreatico-duodenal groove haematoma extending to the retro-pancreatic and retro-duodenal region, collectively about 9.6 x 5.6 x 8.7 cm, surrounded by serpentine vessels with altered colour flow directions — recommended CT angiography to exclude pseudo-aneurysm. Circumferential mural thickening of the 1st and 2nd parts of the duodenum. CBD average in caliber with few air foci. Small area of altered hepatic echogenicity with oedematous changes at the left lobe. Minimal right perinephric turbid fluid. Few enlarged reactive porta hepatis nodes, largest 18 x 8 mm. Minimal to mild free fluid, mainly pelvic. Minimal to mild left pleural effusion with basal left lung collapse."}],"rounds":[{"date":"2026-12-29","session":"AM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"BP 120/90, HR 100, Temp 37.2, SpO2 98% on RA","Abdomen":"Lax","Fever":"Temp 37.2","Vomiting":"No vomiting","Flatus":"Pass flatus","Stool":"Pass stool yesterday","Feeding":"Regular diet"},"note":""}],"labs":[{"date":"2026-12-17","values":{"Hb":"11.1","WBC":"9","Plt":"233","ALT":"28","AST":"20","Creatinine":"0.5","Urea":"22","T. Bilirubin":"0.54","D. Bilirubin":"0.24"}},{"date":"2026-12-24","values":{"Hb":"11.5","WBC":"6.7","Plt":"309","ALT":"21","AST":"21","Amylase":"759","Lipase":"689","CRP":"33.8"}},{"date":"2026-12-28","values":{"Amylase":"1210","Lipase":"827"}}],"labOrder":["Hb","WBC","Plt","ALT","AST","Creatinine","Urea","T. Bilirubin","D. Bilirubin","Amylase","Lipase","CRP"],"labRef":{"Hb":"M 13–17.5 / F 12–15.5","WBC":"4–11","Plt":"150–400","ALT":"0–40 U/L","AST":"0–40 U/L","Creatinine":"0.6–1.2","Urea":"15–45","T. Bilirubin":"0.2–1.2","D. Bilirubin":"0–0.3","Amylase":"30–110 U/L","Lipase":"0–60 U/L","CRP":"< 5"},"orders":[],"requested":[],"missing":"sex, diagnosis (“FFF” written verbatim — expansion not stated), chief complaint, PMHx, PSHx, operative data, today's labs, orders (none stated this round), discharge plan.","discharge":null},{"id":"p10","n":10,"ar":"محمود رمضان بدر","en":"Mahmoud Ramadan Badr","age":3,"sex":"M","sexInferred":true,"bed":"Recovery","location":"Recovery","status":"recovery","diagnosis":"Old trauma (spleen trauma)","admission":"Saturday (26/12/2026)","admissionDate":"2026-12-26","hospitalNo":"","opType":"","cc":"","pmhx":"","pshx":"","operative":[],"imaging":[{"label":"U/S Admission","text":"Limited study due to patient's crying. Minimal to mild free fluid all over the abdomen (max vertical depth 35 mm). Mid/lower zonal hyperechoic area about 4.5 x 3.5 cm with few other hypoechoic lesions — in view of trauma, features suggest splenic injury, likely contusion. Left pleural effusion. For triphasic CT and CT chest."},{"label":"CT report","text":"Severe splenic injury in the form of shattered spleen with large intraparenchymal haematoma and mild to moderate free intra-peritoneal fluid — for follow up. Dilated bowel loops. Moderate left pleural fluid with basal lower lobe consolidative collapse."}],"rounds":[{"date":"2026-12-29","session":"AM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"HR 82, BP 110/70, Temp 36.5, SpO2 99% on RA","Abdomen":"Lax, minimal distension","Fever":"No fever","Vomiting":"No vomiting","Flatus":"Pass flatus","Stool":"Pass stool","Feeding":"Soft diet"},"note":""}],"labs":[{"date":"admission","values":{"Hb":"8.7","WBC":"21.61","Plt":"336","Amylase":"9","Lipase":"16","ALT":"36","AST":"63","CRP":"281.94","Urea":"36","Creatinine":"0.34","Na":"138","K":"5.03","PT":"12.3","PC":"100","INR":"1.00","Control":"12.3","HIV Ab":"Negative","HBs Ag":"Negative","HCV Ab":"Negative"}}],"labOrder":["Hb","WBC","Plt","Amylase","Lipase","ALT","AST","CRP","Urea","Creatinine","Na","K","PT","PC","INR","Control","HIV Ab","HBs Ag","HCV Ab"],"labRef":{"Hb":"M 13–17.5 / F 12–15.5","WBC":"4–11","Plt":"150–400","Amylase":"30–110 U/L","Lipase":"0–60 U/L","ALT":"0–40 U/L","AST":"0–40 U/L","CRP":"< 5","Urea":"15–45","Creatinine":"0.6–1.2","Na":"136–146","K":"3.5–5.1","PT":"11–13.5 sec","INR":"0.8–1.2"},"orders":[],"requested":["CBC","Na, K"],"missing":"sex, chief complaint, PMHx, PSHx, operative data (no operation documented), today's labs, orders (none stated this round), discharge plan.","discharge":null},{"id":"p11","n":11,"ar":"صلاح شوقي","en":"Salah Shawky","age":85,"sex":"M","sexInferred":true,"bed":"ICU — Second Care","location":"ICU — Second Care","status":"icu","diagnosis":"Exploration (perforated peptic ulcer)","admission":"Saturday (26/12/2026)","admissionDate":"2026-12-26","hospitalNo":"","opType":"","cc":"","pmhx":"","pshx":"","operative":["Under general anaesthesia, good sterilization of skin. Midline incision was done. Identification of a rent in the pylorus; omental patch was done, then closure of layers."],"imaging":[],"rounds":[{"date":"2026-12-29","session":"AM","values":{"Consciousness":"Intubated (on fentanyl and dopamine)","BP/HR/Temp/SpO2":"BP 120/80, HR 73, Temp 37.2, SpO2 99% on ETT","Abdomen":"Lax","Fever":"Temp 37.2","Vomiting":"No vomiting","Stool":"No stool","Drain Output":"Right tubal drain removed","Notes":"Abdominal binder"},"note":""}],"labs":[{"date":"2026-12-23","values":{"Hb":"11.2","WBC":"25","Plt":"234","CRP":"219","Procal":"5.28","Na":"141","K":"3","Mg":"1.9","Po4":"1.59","Ca":"8.01","Urea":"54","Creatinine":"0.86","ALT":"18","AST":"13","T. Bilirubin":"0.9","D. Bilirubin":"0.5","Albumin":"2.74","INR":"1.1"}},{"date":"2026-12-24","values":{"Hb":"11.3","WBC":"18.4","Plt":"240","CRP":"233","Na":"145","K":"2.8","Mg":"2.3","Po4":"2.2","Ca":"8.4","Urea":"62","Creatinine":"0.8","ALT":"23","AST":"40","T. Bilirubin":"0.7","D. Bilirubin":"0.4","Albumin":"2.5","INR":"1.4"}},{"date":"2026-12-28","values":{"Hb":"10.5","WBC":"37","Plt":"245","CRP":"133","Na":"150","K":"3.6","Mg":"2.2","Po4":"2.6","Ca":"8.7","Urea":"111","Creatinine":"0.9","ALT":"23","AST":"40","T. Bilirubin":"0.7","D. Bilirubin":"0.4","Albumin":"2.1","INR":"1.4"}}],"labOrder":["Hb","WBC","Plt","CRP","Procal","Na","K","Mg","Po4","Ca","Urea","Creatinine","ALT","AST","T. Bilirubin","D. Bilirubin","Albumin","INR"],"labRef":{"Hb":"M 13–17.5 / F 12–15.5","WBC":"4–11","Plt":"150–400","CRP":"< 5","Na":"136–146","K":"3.5–5.1","Mg":"1.7–2.2","Ca":"8.5–10.5","Urea":"15–45","Creatinine":"0.6–1.2","ALT":"0–40 U/L","AST":"0–40 U/L","T. Bilirubin":"0.2–1.2","D. Bilirubin":"0–0.3","Albumin":"3.5–5.0","INR":"0.8–1.2"},"orders":["Abdominal binder (حزام بطن)","Kleksan (كليكسان) 60 mg IV every 12 h","Glycerin suppository every 8 h","Gastrig (جاستريج) every 12 h","Meropenem + Levofloxacin (ميرونام ليڤوكسين)"],"requested":[],"missing":"sex, chief complaint, PMHx, PSHx, operation date, imaging, today's labs, discharge plan.","discharge":null},{"id":"p12","n":12,"ar":"ميادة محمد","en":"Mayada Mohamed","age":21,"sex":"F","sexInferred":true,"bed":"Discharged 29/12","location":"Discharged 29/12","status":"discharged","diagnosis":"Lap cholecystectomy","admission":"","admissionDate":null,"hospitalNo":"","opType":"","cc":"","pmhx":"","pshx":"","operative":[],"imaging":[],"rounds":[{"date":"2026-12-28","session":"PM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"Vitally stable","Abdomen":"Lax, port site tenderness","Fever":"No fever","Vomiting":"No vomiting","Flatus":"No flatus","Stool":"No stool","Feeding":"Soft diet","Drain Output":"Drain traces serous"},"note":""},{"date":"2026-12-29","session":"AM","values":{},"note":""}],"labs":[],"labOrder":[],"labRef":{},"orders":[],"requested":[],"missing":"sex, admission date, chief complaint, PMHx, PSHx, operative data, imaging, all labs, orders, and a 29/12 examination (only the discharge note was written that morning).","discharge":{"date":"2026-12-29","note":"Discharged 29/12/2026 with improvement — general surgery OPD follow-up.\nخروج تحسن جراحة عامة والمتابعة بالعيادة الخارجية"}},{"id":"p13","n":13,"ar":"السيد محمد","en":"El-Sayed Mohamed","age":67,"sex":"M","sexInferred":true,"bed":"Discharged 29/12","location":"Discharged 29/12","status":"discharged","diagnosis":"Right inguinal hernioplasty","admission":"","admissionDate":null,"hospitalNo":"","opType":"","cc":"","pmhx":"","pshx":"","operative":[],"imaging":[],"rounds":[{"date":"2026-12-28","session":"PM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"Vitally stable","Abdomen":"Lax, tender wound site, no scrotal oedema","Fever":"No fever","Vomiting":"No vomiting","Flatus":"Passed flatus","Stool":"No stool","Feeding":"Soft diet","Drain Output":"Redivac traces serosanguinous","Notes":"Passed urine"},"note":""},{"date":"2026-12-29","session":"AM","values":{},"note":""}],"labs":[],"labOrder":[],"labRef":{},"orders":[],"requested":[],"missing":"sex, admission date, chief complaint, PMHx, PSHx, operative data, imaging, all labs, orders, and a 29/12 examination (only the discharge note was written that morning).","discharge":{"date":"2026-12-29","note":"Discharged 29/12/2026 with improvement — general surgery OPD follow-up.\nخروج تحسن جراحة عامة والمتابعة بالعيادة الخارجية"}},{"id":"p14","n":14,"ar":"مازن محمد","en":"Mazen Mohamed","age":13,"sex":"M","sexInferred":true,"bed":"Discharged 29/12","location":"Discharged 29/12","status":"discharged","diagnosis":"RTA","admission":"Saturday (26/12/2026)","admissionDate":"2026-12-26","hospitalNo":"","opType":"","cc":"","pmhx":"","pshx":"","operative":[],"imaging":[{"label":"U/S Admission","text":"Minimal intra-peritoneal free fluid."}],"rounds":[{"date":"2026-12-26","session":"AM","values":{"Consciousness":"Fully conscious","BP/HR/Temp/SpO2":"Vitally stable","Abdomen":"Lax","Fever":"No fever","Vomiting":"No vomiting","Flatus":"Pass flatus","Stool":"No stool","Notes":"CT abdomen & pelvis with contrast done 26/12 — report awaited"},"note":""},{"date":"2026-12-29","session":"AM","values":{},"note":""}],"labs":[{"date":"admission","values":{"Hb":"10.7","WBC":"8.5","Plt":"276","Urea":"18","Creatinine":"0.5","Na":"137","K":"4.4","ALT":"14","AST":"22","PT":"12.3","INR":"1"}}],"labOrder":["Hb","WBC","Plt","Urea","Creatinine","Na","K","ALT","AST","PT","INR"],"labRef":{"Hb":"M 13–17.5 / F 12–15.5","WBC":"4–11","Plt":"150–400","Urea":"15–45","Creatinine":"0.6–1.2","Na":"136–146","K":"3.5–5.1","ALT":"0–40 U/L","AST":"0–40 U/L","PT":"11–13.5 sec","INR":"0.8–1.2"},"orders":[],"requested":[],"missing":"sex, chief complaint, PMHx, PSHx, operative data (no operation documented), CT report (never documented), today's labs, orders, and a 29/12 examination (only the discharge note was written that morning).","discharge":{"date":"2026-12-29","note":"Discharged 29/12/2026 with improvement — general surgery OPD follow-up.\nخروج تحسن جراحة عامة والمتابعة بالعيادة الخارجية"}}]};</script>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ constants ============ */
+var KEY="wardTracker.v3";
+var STATUS={active:{ar:"نشط",en:"Active"},recovery:{ar:"تحسن",en:"Recovery"},icu:{ar:"رعاية مركزة",en:"ICU"},discharged:{ar:"خرج",en:"Discharged"}};
+var PARAMS=[
+  {k:"Consciousness",ar:"الوعي"},
+  {k:"BP/HR/Temp/SpO2",ar:"العلامات الحيوية"},
+  {k:"Abdomen",ar:"البطن"},
+  {k:"Fever",ar:"الحرارة"},
+  {k:"Vomiting",ar:"القيء"},
+  {k:"Flatus",ar:"الغازات"},
+  {k:"Stool",ar:"التبرز"},
+  {k:"Feeding",ar:"التغذية"},
+  {k:"Drain Output",ar:"الدرن"},
+  {k:"Ryle",ar:"الرايل"},
+  {k:"Notes",ar:"ملاحظات"}
+];
+var REFS={
+  "Hb":"M 13–17.5 / F 12–15.5","Hct":"40–50","WBC":"4–11","Plt":"150–400",
+  "CRP":"< 5","Procal":"< 0.5","ALT":"0–40 U/L","AST":"0–40 U/L",
+  "Albumin":"3.5–5.0","T. Bilirubin":"0.2–1.2","D. Bilirubin":"0–0.3",
+  "Urea":"15–45","Creatinine":"0.6–1.2","Na":"136–146","K":"3.5–5.1",
+  "Ca":"8.5–10.5","Mg":"1.7–2.2","Po4":"2.5–4.5","PT":"11–13.5 sec",
+  "INR":"0.8–1.2","Amylase":"30–110 U/L","Lipase":"0–60 U/L","PC":"70–100"
+};
+
+/* ============ state ============ */
+var S={data:null,q:"",filter:"all",storageOk:true,seg:"AM",sync:{state:"idle",at:null},notice:null};
+try{ localStorage.setItem("__wt","1"); localStorage.removeItem("__wt"); S.storageOk=true; }
+catch(e){ S.storageOk=false; }
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+function normalize(){
+  S.data.patients=(S.data.patients||[]).map(function(p){
+    p.rounds=p.rounds||[]; p.labs=p.labs||[]; p.orders=p.orders||[];
+    p.requested=p.requested||[]; p.imaging=p.imaging||[]; p.operative=p.operative||[];
+    p.labRef=p.labRef||{}; p.labOrder=p.labOrder||[];
+    if(!p.id) p.id="p"+Math.random().toString(36).slice(2,8);
+    return p;
+  });
+  S.data.roundDate=S.data.roundDate||"";
+  S.data.roundName=S.data.roundName||"";
+}
+function readCache(){
+  if(!S.storageOk) return null;
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(!raw) return null;
+    var d=JSON.parse(raw);
+    return (d&&d.patients)?d:null;
+  }catch(e){ return null; }
+}
+function load(){
+  var cached=readCache();
+  S.data=cached||bootstrapData();
+  normalize();
+}
+function save(){
+  if(!S.storageOk) return;
+  try{ localStorage.setItem(KEY,JSON.stringify(S.data)); }catch(e){ S.storageOk=false; }
+}
+function patient(id){
+  for(var i=0;i<S.data.patients.length;i++){ if(S.data.patients[i].id===id) return S.data.patients[i]; }
+  return null;
+}
+
+/* ============ helpers ============ */
+function esc(s){
+  if(s===null||s===undefined) return "";
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function isDash(v){ return !v || v==="—" || v==="-"; }
+function show(v){ return isDash(v)?"—":esc(v); }
+function dashCls(v){ return isDash(v)?" dash":""; }
+
+var AR_MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var AR_DAY=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function pad(n){ return n<10?"0"+n:""+n; }
+function parseISO(s){
+  if(!s) return null;
+  var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  if(m) return new Date(+m[1],+m[2]-1,+m[3]);
+  return null;
+}
+function todayISO(){
+  var d=new Date();
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+}
+function dmy(iso){ var d=parseISO(iso); return d?pad(d.getDate())+"/"+pad(d.getMonth()+1):"—"; }
+function dmyFull(iso){ var d=parseISO(iso); return d?pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear():""; }
+function dayName(iso){ var d=parseISO(iso); return d?AR_DAY[d.getDay()]:""; }
+function daysAgo(iso){
+  var d=parseISO(iso); if(!d) return null;
+  var t=new Date(); t.setHours(0,0,0,0);
+  return Math.round((t-d)/86400000);
+}
+function relDay(iso){
+  var n=daysAgo(iso);
+  if(n===null) return "";
+  if(n<0){ var k=-n; return k===1?"غداً":(k===2?"بعد يومين":"بعد "+k+" أيام"); }
+  if(n===0) return "اليوم";
+  if(n===1) return "أمس";
+  if(n===2) return "قبل يومين";
+  if(n>2&&n<11) return "قبل "+n+" أيام";
+  return "قبل "+n+" يوم";
+}
+function roundSort(a,b){
+  var da=parseISO(a.date), db=parseISO(b.date);
+  var ta=da?da.getTime():0, tb=db?db.getTime():0;
+  if(ta!==tb) return ta-tb;
+  return (a.session==="AM"?0:1)-(b.session==="AM"?0:1);
+}
+function lastRound(p){
+  if(!p.rounds.length) return null;
+  var rs=p.rounds.slice().sort(roundSort);
+  return rs[rs.length-1];
+}
+function statusKey(s){
+  var v=String(s||"").toLowerCase();
+  if(v.indexOf("icu")>=0) return "icu";
+  if(v.indexOf("recov")>=0) return "recovery";
+  if(v.indexOf("discharg")>=0||v.indexOf("خرج")>=0) return "discharged";
+  return "active";
+}
+function sexLabel(p){
+  if(!p.sex) return "";
+  var t=p.sex==="M"?"ذكر":(p.sex==="F"?"أنثى":esc(p.sex));
+  if(p.sexInferred) t+='<span class="tag">من الاسم</span>';
+  return t;
+}
+function roundsWord(n){
+  if(n===1) return "جولة واحدة";
+  if(n===2) return "جولتان";
+  if(n>=3&&n<=10) return n+" جولات";
+  return n+" جولة";
+}
+function counts(){
+  var c={all:0,active:0,recovery:0,icu:0,discharged:0};
+  S.data.patients.forEach(function(p){ c.all++; c[p.status]=(c[p.status]||0)+1; });
+  return c;
+}
+
+/* reference ranges */
+function parseRef(s){
+  if(!s) return null;
+  s=String(s).replace(/،/g,",").trim();
+  var sex=s.match(/M\s*([\d.]+)\s*[–\-]\s*([\d.]+)\s*\/\s*F\s*([\d.]+)\s*[–\-]\s*([\d.]+)/i);
+  if(sex) return {m:[+sex[1],+sex[2]],f:[+sex[3],+sex[4]]};
+  var lt=s.match(/^<\s*([\d.]+)/); if(lt) return {max:+lt[1]};
+  var gt=s.match(/^>\s*([\d.]+)/); if(gt) return {min:+gt[1]};
+  var r=s.match(/([\d.]+)\s*[–\-]\s*([\d.]+)/);
+  if(r) return {min:+r[1],max:+r[2]};
+  return null;
+}
+function refFor(p,test){
+  return (p.labRef&&p.labRef[test])||REFS[test]||"";
+}
+function flagVal(value,refStr,sex){
+  if(value===null||value===undefined||value==="") return null;
+  var v=parseFloat(String(value).replace(",","."));
+  if(!isFinite(v)) return null;
+  var r=parseRef(refStr); if(!r) return null;
+  var min=r.min,max=r.max;
+  if(r.m){
+    var pair;
+    if(sex==="M"||sex==="male") pair=r.m;
+    else if(sex==="F"||sex==="female") pair=r.f;
+    else pair=[Math.min(r.m[0],r.f[0]),Math.max(r.m[1],r.f[1])];
+    min=pair[0]; max=pair[1];
+  }
+  if(min!==undefined&&min!==null&&v<min) return "low";
+  if(max!==undefined&&max!==null&&v>max) return "high";
+  return null;
+}
+function abbr(s){ return s.replace(/\s*(sec|U\/L|%)$/,""); }
+
+/* ============ routing ============ */
+function route(){
+  var h=(location.hash||"").replace(/^#\/?/,"");
+  var parts=h.split("/").filter(Boolean);
+  return parts;
+}
+function go(hash){ location.hash=hash; }
+
+/* ============ toast / sheet ============ */
+function toast(msg){
+  var el=document.createElement("div");
+  el.className="toast"; el.textContent=msg;
+  document.body.appendChild(el);
+  setTimeout(function(){ el.style.transition="opacity .25s"; el.style.opacity="0"; },1700);
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },2000);
+}
+function closeSheet(){ document.getElementById("sheetRoot").innerHTML=""; }
+
+/* ============ list screen ============ */
+function sortPts(a,b){
+  var w={icu:0,active:1,recovery:2,discharged:3};
+  var d=(w[a.status]||9)-(w[b.status]||9);
+  if(d!==0) return d;
+  return (a.n||0)-(b.n||0);
+}
+function cardHTML(p){
+  var lr=lastRound(p);
+  var c=counts();
+  var meta=[];
+  if(p.age) meta.push(p.age+" سنة");
+  if(p.sex) meta.push(sexLabel(p));
+  meta.push(esc(p.location||"—"));
+  if(p.admissionDate) meta.push("دخول "+dmy(p.admissionDate));
+  var footLeft = p.status==="discharged"
+    ? '<span class="lr">خرج '+(p.discharge&&p.discharge.date?dmy(p.discharge.date):"")+"</span>"
+    : (lr ? '<span class="lr">آخر جولة <b>'+dmy(lr.date)+" · "+esc(lr.session)+"</b> <span>"+relDay(lr.date)+"</span></span>"
+          : '<span class="lr">لا توجد جولات بعد</span>');
+  return '<article class="pt st-'+p.status+'" data-act="open" data-id="'+p.id+'">'
+    +'<div class="pt-top"><div class="pt-name"><div class="ar">'+esc(p.ar||p.en)+'</div>'
+    +(p.en?'<div class="en">'+esc(p.en)+'</div>':"")+'</div>'
+    +'<span class="pill pill-'+p.status+'">'+STATUS[p.status].ar+'</span></div>'
+    +'<div class="pt-meta">'+meta.map(function(m){return '<span>'+m+'</span>';}).join('<span class="sep">·</span>')+'</div>'
+    +'<div class="pt-dx">'+esc(p.diagnosis||"—")+'</div>'
+    +'<div class="pt-foot">'+footLeft+'<span class="chev">‹</span></div>'
+    +'</article>';
+}
+function renderList(){
+  var c=counts();
+  var q=S.q.trim().toLowerCase();
+  var pts=S.data.patients.slice().sort(sortPts).filter(function(p){
+    if(S.filter!=="all"&&p.status!==S.filter) return false;
+    if(!q) return true;
+    return ((p.ar||"")+" "+(p.en||"")+" "+(p.diagnosis||"")+" "+(p.location||"")+" "+(p.bed||"")).toLowerCase().indexOf(q)>=0;
+  });
+  var chips=[["all","الكل",null]].concat([
+    ["active","نشط","active"],["recovery","تحسن","recovery"],["icu","رعاية","icu"],["discharged","خرج","discharged"]
+  ]);
+  var chipsHTML=chips.map(function(ch){
+    return '<button class="chip'+(S.filter===ch[0]?" on":"")+'" data-act="filter" data-f="'+ch[0]+'">'
+      +(ch[2]?'<span class="d d-'+ch[2]+'"></span>':"")
+      +ch[1]+'<span class="n">'+(c[ch[0]]||0)+'</span></button>';
+  }).join("");
+  var notice="";
+  if(S.notice){
+    notice='<div class="notice" data-act="dismissNotice"><span class="ndot"></span>'
+      +'<div><b>وصل مرور جديد</b><em>'+roundsWord(S.notice.rounds)+' جديدة من السيرفر · القائمة اتحدثت</em></div>'
+      +'<span class="nx">✕</span></div>';
+  }
+  var banner="";
+  if(!S.storageOk){
+    banner='<div class="banner"><span>⚠</span><span>المتصفح ده مش بيسمح بالحفظ التلقائي للملفات المفتوحة من الجهاز. من القائمة ⋯ استخدم «تنزيل نسخة HTML كاملة» أو «تصدير JSON» بعد كل تعديل — والنسخة بترجع بالكامل بـ «استيراد».</span></div>';
+  }
+  var html=''
+   +'<header class="appbar">'
+   +'<div class="bar-main"><div class="bar-title">متابعة عنبر الجراحة</div>'
+   +'<div class="bar-sub">'+dmyFull(S.data.roundDate)+' · '+c.all+' مريض</div></div>'
+   +'<button class="icon-btn" data-act="menu" aria-label="القائمة">⋯</button>'
+   +'<button class="icon-btn plus" data-act="newpatient" aria-label="مريض جديد">+</button>'
+   +'</header>'
+   +banner
+   +notice
+   +freshLine()
+   +'<div class="toolbar"><div class="search"><span class="mag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path></svg></span>'
+   +'<input id="q" type="search" placeholder="ابحث بالاسم أو التشخيص أو المكان" value="'+esc(S.q)+'">'
+   +(S.q?'<button class="clr" data-act="clearq">✕</button>':"")
+   +'</div><div class="chips">'+chipsHTML+'</div></div>'
+   +'<div class="list">'+(pts.length?pts.map(cardHTML).join(""):'<div class="empty-state">لا يوجد مرضى مطابقون</div>')+'</div>';
+  return html;
+}
+/* ============ shared data file: fetch, version check, offline cache ============ */
+var SEED=window.__SEED__||null;
+
+function dataUrl(){
+  try{ return new URL("data.json",location.href).href; }
+  catch(e){ return "data.json"; }
+}
+function hhmm(iso){
+  var d=iso?new Date(iso):null;
+  if(!d||isNaN(d)) return "";
+  return pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function whenLabel(iso){
+  var d=iso?new Date(iso):null;
+  if(!d||isNaN(d)) return "";
+  return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" · "+pad(d.getHours())+":"+pad(d.getMinutes());
+}
+function freshLine(){
+  var when=whenLabel(S.data&&S.data.updatedAt);
+  if(!when) return "";
+  return '<div class="fresh"><span class="fd'+(S.sync.state==="offline"?" off":"")+'"></span><span>آخر تحديث للبيانات · <b dir="ltr">'+esc(when)+'</b></span>'
+    +(S.sync.state==="offline"?'<span class="foff">أوفلاين</span>':"")
+    +(S.sync.state==="syncing"?'<span class="foff">بيتحدّث…</span>':"")+'</div>';
+}
+
+function fetchRemote(url){
+  return new Promise(function(resolve,reject){
+    if(!window.fetch) return reject(new Error("nofetch"));
+    var ctl=window.AbortController?new AbortController():null;
+    var t=setTimeout(function(){ if(ctl) ctl.abort(); },6000);
+    fetch(url,{cache:"no-store",credentials:"omit",signal:ctl?ctl.signal:undefined})
+      .then(function(r){ clearTimeout(t); if(!r.ok) throw new Error("http "+r.status); return r.json(); })
+      .then(function(j){ resolve(j); })
+      .catch(function(e){ clearTimeout(t); reject(e); });
+  });
+}
+
+function isFormRoute(){
+  var r=route();
+  return (r[0]==="p"&&(r[2]==="round"||r[2]==="labs")) || r[0]==="new" || r[0]==="edit";
+}
+
+/* a newer published file is merged in, never dropped on the floor:
+   rounds/patients typed on this device stay, and any round the publisher
+   changed later replaces the older local copy of that same round. */
+function applyRemote(remote){
+  var rv=Number(remote.version)||0;
+  var cv=Number(S.data.version)||0;
+  if(rv<=cv) return false;
+  var st=importMerge(remote,true);
+  S.data.version=rv;
+  if(remote.updatedAt) S.data.updatedAt=remote.updatedAt;
+  if(remote.roundDate && remote.roundDate>(S.data.roundDate||"")){
+    S.data.roundDate=remote.roundDate;
+    S.data.roundName=remote.roundName||S.data.roundName;
+  }
+  if(st.rounds>0) S.notice={rounds:st.rounds,at:new Date().toISOString()};
+  save();
+  return true;
+}
+
+function syncNow(){
+  if(!S.data) return Promise.resolve();
+  S.sync.state="syncing";
+  return fetchRemote(dataUrl()).then(function(remote){
+    if(!remote||!remote.patients) throw new Error("badfile");
+    var changed=applyRemote(remote);
+    S.sync={state:"online",at:new Date().toISOString()};
+    if(!changed) save();
+  }).catch(function(){
+    S.sync={state:"offline",at:S.sync.at||null};
+  }).then(function(){
+    if(!isFormRoute()) render();
+  });
+}
+
+function bootstrapData(){
+  if(SEED && SEED.patients) return clone(SEED);
+  return {roundDate:"",roundName:"",patients:[],version:0};
+}
+
+/* ============ patient screen ============ */
+function kvRow(k,v){
+  return '<div class="kv"><div class="k">'+k+'</div><div class="v'+dashCls(v)+'">'+show(v)+'</div></div>';
+}
+function section(title,hint,body,extraClass){
+  return '<section class="card '+(extraClass||"")+'">'
+    +'<div class="card-h"><h2>'+title+'</h2>'+(hint?'<span class="hint">'+hint+'</span>':"")+'</div>'
+    +'<div class="card-b">'+body+'</div></section>';
+}
+
+function followUpTable(p){
+  var rounds=p.rounds.slice().sort(roundSort).reverse();
+  if(!rounds.length) return '<div class="empty-state" style="padding:22px 10px">لا توجد جولات مسجّلة</div>';
+  var rows=PARAMS.slice();
+  var hasNote=rounds.some(function(r){ return r.note && r.note.trim(); });
+  if(hasNote) rows.push({k:"__note",ar:"نص الجولة",en:"Round note"});
+  var head='<thead><tr><th class="lbl">Parameter</th>'
+    +rounds.map(function(r){ return '<th>'+dmy(r.date)+" "+esc(r.session)+'</th>'; }).join("")
+    +'</tr></thead>';
+  var body=rows.map(function(pr){
+    var cells=rounds.map(function(r){
+      var v = pr.k==="__note" ? (r.note||"") : ((r.values||{})[pr.k]||"");
+      return '<td class="val'+dashCls(v)+(pr.k==="__note"?" note":"")+'">'+show(v)+'</td>';
+    }).join("");
+    var lbl = pr.k==="__note"
+      ? '<span class="en">Round note</span><span class="ar">'+pr.ar+'</span>'
+      : '<span class="en">'+esc(pr.k)+'</span><span class="ar">'+pr.ar+'</span>';
+    return '<tr><td class="lbl">'+lbl+'</td>'+cells+'</tr>';
+  }).join("");
+  return '<div class="tbl-wrap"><table class="tbl fu">'+head+'<tbody>'+body+'</tbody></table></div>';
+}
+
+function refDisplay(ref,sex){
+  var r=parseRef(ref);
+  if(r && r.m && (sex==="M"||sex==="F")){
+    var pair=sex==="M"?r.m:r.f;
+    return pair[0]+"–"+pair[1];
+  }
+  return abbr(ref);
+}
+function labTable(p){
+  var dates=p.labs.map(function(l){return l.date;});
+  var uniq=[];
+  dates.forEach(function(d){ if(uniq.indexOf(d)<0) uniq.push(d); });
+  uniq.sort(function(a,b){
+    if(a==="admission") return 1;
+    if(b==="admission") return -1;
+    var da=parseISO(a), db=parseISO(b);
+    return (db?db.getTime():0)-(da?da.getTime():0);
+  });
+  if(!uniq.length) return '<div class="empty-state" style="padding:22px 10px">لا توجد تحاليل مسجّلة</div>';
+  var tests=p.labOrder.slice();
+  p.labs.forEach(function(l){ Object.keys(l.values||{}).forEach(function(t){ if(tests.indexOf(t)<0) tests.push(t); }); });
+  tests=tests.filter(function(t){ return !isDash(t); });
+  var head='<thead><tr><th class="lbl">Test</th>'
+    +uniq.map(function(d){ return '<th>'+(d==="admission"?"Admission":dmy(d))+'</th>'; }).join("")
+    +'</tr></thead>';
+  var body=tests.map(function(t){
+    var ref=refFor(p,t);
+    var cells=uniq.map(function(d){
+      var lab=null;
+      p.labs.forEach(function(l){ if(l.date===d) lab=l; });
+      var v=lab&&lab.values?lab.values[t]:"";
+      if(isDash(v)) return '<td class="val dash">—</td>';
+      var f=flagVal(v,ref,p.sex);
+      var arw=f==="high"?'↑ ':f==="low"?'↓ ':'';
+      return '<td class="val'+(f?" ab":"")+'"><span class="num">'+arw+esc(v)+'</span></td>';
+    }).join("");
+    return '<tr><td class="lbl"><span class="lab-name">'+esc(t)+'</span>'+(ref?'<span class="ref"><span class="num">'+esc(refDisplay(ref,p.sex))+'</span></span>':"")+'</td>'+cells+'</tr>';
+  }).join("");
+  return '<div class="tbl-wrap"><table class="tbl labs">'+head+'<tbody>'+body+'</tbody></table></div>';
+}
+
+function renderPatient(id){
+  var p=patient(id);
+  if(!p) return '<div class="empty-state">المريض غير موجود</div>';
+  var lr=lastRound(p);
+  var hero=''
+   +'<section class="card hero">'
+   +'<div class="hero-top"><span class="pill pill-'+p.status+'">'+STATUS[p.status].ar+'</span>'
+
+   +'<span class="hero-loc">'+esc(p.location||"")+'</span></div>'
+   +'<div class="hero-dx">'+esc(p.diagnosis||"—")+'</div>'
+   +'<div class="hero-grid">'
+   +'<div class="cell"><span>العمر / Age</span><b>'+(p.age?esc(p.age)+" سنة":"—")+'</b></div>'
+   +'<div class="cell"><span>الجنس / Sex</span><b>'+(p.sex?(p.sex==="M"?"ذكر M":p.sex==="F"?"أنثى F":esc(p.sex))+(p.sexInferred?'<span class="tag">من الاسم</span>':""):"—")+'</b></div>'
+   +'<div class="cell"><span>الدخول / Nabatat</span><b>'+(p.admissionDate?dmy(p.admissionDate):"—")+'</b></div>'
+   +'<div class="cell"><span>المكان / Location</span><b>'+esc(p.location||"—")+'</b></div>'
+   +'<div class="cell"><span>رقم الملف / File</span><b>'+esc(p.hospitalNo||"—")+'</b></div>'
+   +'<div class="cell"><span>آخر جولة / Last round</span><b>'+(lr?dmy(lr.date)+" "+esc(lr.session):"—")+'</b></div>'
+   +'</div>'
+   +'<div class="hero-actions">'
+   +'<button class="btn primary" data-act="newround" data-id="'+p.id+'">+ جولة</button>'
+   +'<button class="btn" data-act="labs" data-id="'+p.id+'">تحاليل</button>'
+   +'<button class="btn" data-act="edit" data-id="'+p.id+'">تعديل</button>'
+   +(p.status==="discharged"?"":'<button class="btn danger" data-act="discharge" data-id="'+p.id+'">خروج</button>')
+   +'</div></section>';
+
+  var clinRows="";
+  if(p.cc) clinRows+=kvRow("الشكوى · C/O",p.cc);
+  if(p.pmhx) clinRows+=kvRow("PMHx",p.pmhx);
+  if(p.pshx) clinRows+=kvRow("PSHx",p.pshx);
+  if(p.opType) clinRows+=kvRow("العملية · Operation",p.opType);
+  var clinical=clinRows?section("البيانات السريرية","Clinical",clinRows):"";
+
+  var opBody=p.operative.filter(function(t){return !isDash(t);}).length
+      ? p.operative.filter(function(t){return !isDash(t);}).map(function(t){return '<p class="mono-en" style="margin:0 0 6px">'+esc(t)+'</p>';}).join("")
+      : '<p class="mono-en" style="margin:0;color:#b0bec4">—</p>';
+  var operative=section("بيانات العملية","Operative data",opBody);
+
+  var imgs=p.imaging.filter(function(i){return (i.text&&!isDash(i.text))||(i.label&&!isDash(i.label));});
+  var imgBody=imgs.length?imgs.map(function(i){
+      return '<div style="margin-bottom:8px"><span class="sub-h" style="margin:0 0 2px;display:block">'+esc(i.label||"Report")+'</span>'
+        +'<p class="mono-en" style="margin:0">'+esc(i.text)+'</p></div>';
+    }).join(""):'<p class="mono-en" style="margin:0;color:#b0bec4">—</p>';
+  var imaging=section("الأشعة","Imaging",imgBody);
+
+  var fu='<section class="card"><div class="card-h"><h2>المتابعة اليومية</h2>'
+    +'<span class="hint">الأحدث أولاً</span>'
+    +'<button class="btn sm" data-act="newround" data-id="'+p.id+'" style="margin-inline-start:8px">+ جولة</button></div>'
+    +followUpTable(p)+'</section>';
+
+  var labs='<section class="card"><div class="card-h"><h2>التحاليل</h2>'
+    +'<span class="hint">القيم خارج المعدل بالأحمر</span>'
+    +'<button class="btn sm" data-act="labs" data-id="'+p.id+'" style="margin-inline-start:8px">+ تحليل</button></div>'
+    +labTable(p)+'</section>';
+
+  var ordBody='';
+  if(p.orders.length){ ordBody+='<ul class="olist">'+p.orders.map(function(o){return '<li><span class="ord" dir="ltr">'+esc(o)+'</span></li>';}).join("")+'</ul>'; }
+  if(p.requested.length){ ordBody+='<div class="sub-h">مطلوب · Requested</div><ul class="olist req">'+p.requested.map(function(o){return '<li><span class="ord" dir="ltr">'+esc(o)+'</span></li>';}).join("")+'</ul>'; }
+  if(!ordBody) ordBody='<p style="margin:0;color:#b0bec4">—</p>';
+  var orders=section("الأوامر والخطة","Orders",ordBody);
+
+  var miss=p.missing?'<div class="missing"><span class="ic">⚠</span><div><b>الناقص · Missing</b>'+esc(p.missing)+'</div></div>':"";
+
+  var disch=p.discharge&&p.discharge.note?'<div class="missing" style="border-color:#d8e4e8;background:#f4f9fa;color:#2d5560"><span class="ic">✓</span><div><b style="color:#2d5560">الخروج · Discharge</b>'+esc(p.discharge.note)+'</div></div>':"";
+
+  return '<header class="appbar">'
+   +'<button class="icon-btn" data-act="back" aria-label="رجوع">›</button>'
+   +'<div class="bar-main"><div class="bar-title">'+esc(p.ar||p.en)+'</div>'
+   +'<div class="bar-sub">'+(p.en?esc(p.en)+" · ":"")+(p.age?esc(p.age)+" سنة · ":"")+esc(p.location||"")+'</div></div>'
+   +'<button class="icon-btn" data-act="menu" aria-label="القائمة">⋯</button>'
+   +'</header>'
+   +'<main class="page">'+hero+disch+clinical+operative+imaging+fu+labs+orders+miss+'</main>';
+}
+
+/* ============ add / edit round ============ */
+var DATALISTS={
+  Consciousness:["Fully conscious","Drowsy","Confused","Intubated"],
+  Abdomen:["Lax","Lax, tender wound site","Lax, tender upper abdomen","Lax, mild distension","Rigid"],
+  Fever:["No fever","Temp 37.8","Temp 38.5"],
+  Vomiting:["No vomiting","Vomiting once","Recurrent vomiting"],
+  Flatus:["Pass flatus","No flatus"],
+  Stool:["Pass stool","No stool","Pass stool yesterday"],
+  Feeding:["Regular diet","Soft diet","NPO"],
+  Ryle:["—","Empty","Removed","Fresh blood"],
+  Notes:[""]
+};
+function datalistFor(k){
+  var opts=DATALISTS[k]||[];
+  if(!opts.length) return "";
+  return '<datalist id="dl-'+k.replace(/[^A-Za-z]/g,"")+'">'+opts.map(function(o){return '<option value="'+esc(o)+'">';}).join("")+'</datalist>';
+}
+function renderRoundForm(pid){
+  var p=pid?patient(pid):null;
+  var now=new Date();
+  var seg=S.seg||(now.getHours()<12?"AM":"PM");
+  S.seg=seg;
+  var opts=S.data.patients.filter(function(x){return x.status!=="discharged";});
+  if(!opts.length) opts=S.data.patients;
+  var select='<select name="pid">'+opts.map(function(x){
+      return '<option value="'+x.id+'"'+(p&&x.id===p.id?" selected":"")+'>'+esc(x.ar||x.en)+" · "+esc(x.location||"")+'</option>';
+    }).join("")+'</select>';
+  function fld(k,label,ph){
+    return '<label class="fld"><span>'+label+'</span><input name="'+k+'" list="dl-'+k.replace(/[^A-Za-z]/g,"")+'" placeholder="'+esc(ph||"")+'">'+datalistFor(k)+'</label>';
+  }
+  return '<header class="appbar">'
+   +'<button class="icon-btn" data-act="back2" data-id="'+(p?p.id:"")+'" aria-label="رجوع">›</button>'
+   +'<div class="bar-main"><div class="bar-title">جولة جديدة</div><div class="bar-sub">Add round · '+(p?esc(p.ar||p.en):"اختر المريض")+'</div></div>'
+   +'</header>'
+   +'<form id="roundForm" class="page">'
+   +'<section class="card pad">'
+   +'<label class="fld"><span>المريض · Patient</span>'+select+'</label>'
+   +'<div class="row2">'
+   +'<label class="fld"><span>التاريخ · Date</span><input type="date" name="date" value="'+todayISO()+'" data-dateinput></label>'
+   +'<div class="fld"><span>التوقيت · Session</span><div class="seg">'
+   +'<button type="button" data-act="seg" data-v="AM" class="'+(seg==="AM"?"on":"")+'">AM</button>'
+   +'<button type="button" data-act="seg" data-v="PM" class="'+(seg==="PM"?"on":"")+'">PM</button>'
+   +'</div></div></div>'
+   +'<div class="note-line" data-datehint style="margin:0"></div>'
+   +'</section>'
+   +'<section class="card pad">'
+   +'<div class="card-h" style="padding:0 0 8px;border:0;background:none"><h2>العلامات الحيوية · Vitals</h2></div>'
+   +'<div class="row2">'
+   +'<label class="fld"><span>BP · ضغط الدم</span><input name="bp" inputmode="numeric" placeholder="120/80"></label>'
+   +'<label class="fld"><span>HR · النبض</span><input name="hr" inputmode="numeric" placeholder="88"></label>'
+   +'</div><div class="row2">'
+   +'<label class="fld"><span>Temp · الحرارة</span><input name="temp" inputmode="decimal" placeholder="37.2"></label>'
+   +'<label class="fld"><span>SpO2 · الأكسجين</span><input name="spo2" inputmode="numeric" placeholder="98"></label>'
+   +'</div></section>'
+   +'<section class="card pad">'
+   +'<div class="card-h" style="padding:0 0 8px;border:0;background:none"><h2>الفحص · Examination</h2></div>'
+   +fld("Consciousness","الوعي · Consciousness","Fully conscious")
+   +fld("Abdomen","البطن · Abdomen","Lax, tender wound site")
+   +'<div class="row2">'+fld("Fever","الحرارة · Fever","No fever")+fld("Vomiting","القيء · Vomiting","No vomiting")+'</div>'
+   +'<div class="row2">'+fld("Flatus","الغازات · Flatus","Pass flatus")+fld("Stool","التبرز · Stool","No stool")+'</div>'
+   +'<div class="row2">'+fld("Feeding","التغذية · Feeding","Regular diet")+fld("Ryle","الرايل · Ryle","—")+'</div>'
+   +fld("Drain Output","الدرن · Drain output","")
+   +fld("Notes","ملاحظات · Notes","")
+   +'</section>'
+   +'<section class="card pad">'
+   +'<label class="fld"><span>نص الجولة كامل · Round sentence</span>'
+   +'<textarea name="note" rows="3" placeholder="Conscious, vitally stable, abdomen lax…"></textarea></label>'
+   +'<div class="note-line">لو كتبت النص هنا هيظهر في صف «Round note» في جدول المتابعة.</div>'
+   +'</section>'
+   +'<div class="save-bar"><button class="btn primary block" type="submit">حفظ الجولة</button></div>'
+   +'</form>';
+}
+
+function saveRound(form){
+  var fd=new FormData(form);
+  var pid=fd.get("pid");
+  var p=patient(pid);
+  if(!p){ toast("اختر المريض"); return; }
+  var date=fd.get("date")||todayISO();
+  var sess=S.seg||"AM";
+  var vals={};
+  var vit=[];
+  var bp=(fd.get("bp")||"").trim(), hr=(fd.get("hr")||"").trim(), tp=(fd.get("temp")||"").trim(), sp=(fd.get("spo2")||"").trim();
+  if(bp) vit.push("BP "+bp);
+  if(hr) vit.push("HR "+hr);
+  if(tp) vit.push("Temp "+tp);
+  if(sp) vit.push("SpO₂ "+sp+"%");
+  if(vit.length) vals["BP/HR/Temp/SpO2"]=vit.join(", ");
+  ["Consciousness","Abdomen","Fever","Vomiting","Flatus","Stool","Feeding","Drain Output","Ryle","Notes"].forEach(function(k){
+    var v=(fd.get(k)||"").trim();
+    if(v) vals[k]=v;
+  });
+  var note=(fd.get("note")||"").trim();
+  if(!Object.keys(vals).length && !note){ toast("الجولة فاضية — اكتب على الأقل حاجة واحدة"); return; }
+  var existing=null;
+  p.rounds.forEach(function(r){ if(r.date===date&&r.session===sess) existing=r; });
+  if(existing){ existing.values=vals; existing.note=note; existing.updatedAt=Date.now(); }
+  else p.rounds.push({date:date,session:sess,values:vals,note:note,updatedAt:Date.now()});
+  p.rounds.sort(roundSort);
+  save();
+  go("#/p/"+p.id);
+  toast("تم حفظ الجولة · "+dmy(date)+" "+sess);
+}
+
+/* ============ labs ============ */
+function renderLabsForm(pid){
+  var p=patient(pid);
+  if(!p) return '<div class="empty-state">المريض غير موجود</div>';
+  var tests=p.labOrder.filter(function(t){return !isDash(t);}).slice();
+  Object.keys(REFS).forEach(function(t){ if(tests.indexOf(t)<0) tests.push(t); });
+  var rows=tests.map(function(t){
+    var ref=refFor(p,t);
+    return '<div class="lr"><div><span class="ln">'+esc(t)+'</span>'
+      +(ref?'<span class="lr-ref"><span class="num">'+esc(refDisplay(ref,p.sex))+'</span></span>':"")+'</div>'
+      +'<input data-test="'+esc(t)+'" data-ref="'+esc(ref)+'" inputmode="decimal" placeholder="—"></div>';
+  }).join("");
+  return '<header class="appbar">'
+   +'<button class="icon-btn" data-act="back2" data-id="'+p.id+'" aria-label="رجوع">›</button>'
+   +'<div class="bar-main"><div class="bar-title">إدخال تحاليل</div><div class="bar-sub">Labs · '+esc(p.ar||p.en)+'</div></div>'
+   +'</header>'
+   +'<form id="labsForm" class="page" data-id="'+p.id+'">'
+   +'<section class="card pad">'
+   +'<label class="fld"><span>تاريخ التحليل · Date</span><input type="date" name="date" value="'+todayISO()+'" data-dateinput></label>'
+   +'<div class="note-line" data-datehint></div>'
+   +'<div class="note-line">اكتب القيمة — لو خرجت عن المعدل الطبيعي هتتحول أحمر فوراً.</div>'
+   +'</section>'
+   +'<section class="card"><div class="card-h"><h2>التحاليل · Results</h2><span class="hint">'+esc(p.ar||p.en)+'</span></div>'
+   +'<div class="card-b">'+rows
+   +'<div class="legend"><span class="sw"></span> خارج المعدل الطبيعي</div></div></section>'
+   +'<div class="save-bar"><button class="btn primary block" type="submit">حفظ التحاليل</button></div>'
+   +'</form>';
+}
+function liveLabCheck(inp){
+  var v=inp.value.trim();
+  var p=patient(document.getElementById("labsForm").getAttribute("data-id"));
+  var f=v?flagVal(v,inp.getAttribute("data-ref"),p?p.sex:""):null;
+  if(f){ inp.classList.add("ab"); inp.title=f==="high"?"أعلى من المعدل":"أقل من المعدل"; }
+  else { inp.classList.remove("ab"); inp.title=""; }
+}
+function saveLabs(form){
+  var pid=form.getAttribute("data-id");
+  var p=patient(pid);
+  var date=form.querySelector('input[name="date"]').value||todayISO();
+  var vals={}, order=p.labOrder.slice(), refs=p.labRef;
+  form.querySelectorAll("input[data-test]").forEach(function(inp){
+    var t=inp.getAttribute("data-test");
+    var v=inp.value.trim();
+    if(v){
+      vals[t]=v;
+      if(order.indexOf(t)<0) order.push(t);
+      var r=inp.getAttribute("data-ref");
+      if(r && !refs[t]) refs[t]=r;
+    }
+  });
+  if(!Object.keys(vals).length){ toast("مفيش قيم — اكتب تحليل واحد على الأقل"); return; }
+  var existing=null;
+  p.labs.forEach(function(l){ if(l.date===date) existing=l; });
+  if(existing){ Object.keys(vals).forEach(function(k){ existing.values[k]=vals[k]; }); }
+  else p.labs.push({date:date,values:vals});
+  p.labOrder=order;
+  save();
+  go("#/p/"+p.id);
+  toast("تم حفظ التحاليل · "+dmy(date));
+}
+
+/* ============ patient form ============ */
+function renderPatientForm(pid){
+  var p=pid?patient(pid):null;
+  var v=function(k,d){ return p&&p[k]!==undefined&&p[k]!==null?esc(p[k]):esc(d||""); };
+  function f(name,label,ph,type){
+    return '<label class="fld"><span>'+label+'</span><input name="'+name+'" type="'+(type||"text")+'" value="'+v(name)+'" placeholder="'+esc(ph||"")+'"></label>';
+  }
+  function ta(name,label,rows){
+    var val=p?(Array.isArray(p[name])?p[name].join("\n"):(p[name]||"")):"";
+    return '<label class="fld"><span>'+label+'</span><textarea name="'+name+'" rows="'+(rows||3)+'">'+esc(val)+'</textarea></label>';
+  }
+  var imgVal=p&&p.imaging?p.imaging.map(function(i){return (i.label?i.label+": ":"")+i.text;}).join("\n"):"";
+  return '<header class="appbar">'
+   +'<button class="icon-btn" data-act="back2" data-id="'+(p?p.id:"")+'" aria-label="رجوع">›</button>'
+   +'<div class="bar-main"><div class="bar-title">'+(p?"تعديل بيانات المريض":"مريض جديد")+'</div>'
+   +'<div class="bar-sub">'+(p?esc(p.ar||p.en):"New admission")+'</div></div></header>'
+   +'<form id="ptForm" class="page" data-id="'+(p?p.id:"")+'">'
+   +'<section class="card pad">'
+   +f("ar","الاسم بالعربي","اسم المريض")
+   +f("en","الاسم بالإنجليزي","Patient name")
+   +'<div class="row3">'
+   +f("age","العمر","52",'number')
+   +'<label class="fld"><span>الجنس · Sex</span><select name="sex" data-sex>'
+   +'<option value=""'+(!p||!p.sex?" selected":"")+'>—</option>'
+   +'<option value="F"'+((p&&p.sex==="F")?" selected":"")+'>أنثى F</option>'
+   +'<option value="M"'+((p&&p.sex==="M")?" selected":"")+'>ذكر M</option>'
+   +'</select></label>'
+   +'<label class="fld"><span>الحالة · Status</span><select name="status">'
+   +["active","recovery","icu","discharged"].map(function(k){
+      return '<option value="'+k+'"'+((p&&p.status===k)||(!p&&k==="active")?" selected":"")+'>'+STATUS[k].ar+'</option>';
+    }).join("")+'</select></label></div>'
+   +'<div class="row2">'
+   +f("location","المكان / السرير","Department")
+   +f("admissionDate","الدخول · Nabatat","",'date')+'</div>'
+   +f("diagnosis","التشخيص · Diagnosis","التشخيص")
+   +f("hospitalNo","رقم الملف · Hospital no.","")
+   +'</section>'
+   +'<section class="card pad">'
+   +ta("cc","الشكوى · C/O",2)
+   +ta("pmhx","PMHx",2)
+   +ta("pshx","PSHx",2)
+   +ta("opType","نوع العملية · Operation type",1)
+   +ta("operative","بيانات العملية · Operative data",4)
+   +ta("imaging","الأشعة · Imaging (سطر لكل تقرير)",4)
+   +ta("orders","الأوامر · Orders (سطر لكل أمر)",3)
+   +ta("missing","الناقص · Missing",2)
+   +'</section>'
+   +'<div class="save-bar"><button class="btn primary block" type="submit">'+(p?"حفظ التعديلات":"إضافة المريض")+'</button></div>'
+   +'</form>';
+}
+function savePatient(form){
+  var fd=new FormData(form);
+  var pid=form.getAttribute("data-id");
+  var p=pid?patient(pid):null;
+  var isNew=!p;
+  if(isNew){
+    p={id:"p"+Date.now().toString(36),n:S.data.patients.length+1,rounds:[],labs:[],labOrder:[],labRef:{},orders:[],requested:[],imaging:[],operative:[],discharge:null};
+    S.data.patients.push(p);
+  }
+  function val(k){ return (fd.get(k)||"").trim(); }
+  p.ar=val("ar")||val("en")||"بدون اسم";
+  p.en=val("en");
+  p.age=val("age");
+  p.sex=val("sex");
+  if(form.getAttribute("data-sextouched")==="1") p.sexInferred=false;
+  p.status=val("status")||"active";
+  p.location=val("location");
+  p.bed=p.location;
+  p.diagnosis=val("diagnosis");
+  p.hospitalNo=val("hospitalNo");
+  p.admissionDate=val("admissionDate");
+  p.admission=p.admissionDate?(dayName(p.admissionDate)+" ("+dmyFull(p.admissionDate)+")"):(p.admission||"");
+  p.cc=val("cc"); p.pmhx=val("pmhx"); p.pshx=val("pshx"); p.opType=val("opType");
+  p.operative=val("operative").split("\n").map(function(s){return s.trim();}).filter(Boolean);
+  var imgLines=val("imaging").split("\n").map(function(s){return s.trim();}).filter(Boolean);
+  p.imaging=imgLines.map(function(line){
+    var i=line.indexOf(":");
+    if(i>0&&i<40) return {label:line.slice(0,i).trim(),text:line.slice(i+1).trim()};
+    return {label:"",text:line};
+  });
+  p.orders=val("orders").split("\n").map(function(s){return s.trim();}).filter(Boolean);
+  p.missing=val("missing");
+  save();
+  go("#/p/"+p.id);
+  toast(isNew?"تمت إضافة المريض":"تم حفظ البيانات");
+}
+
+/* ============ discharge ============ */
+function openDischarge(id){
+  var p=patient(id);
+  if(!p) return;
+  var root=document.getElementById("sheetRoot");
+  root.innerHTML='<div class="backdrop" data-act="closeSheet"><div class="sheet" data-act="noop">'
+   +'<h3>تسجيل خروج المريض</h3><p class="s">'+esc(p.ar||p.en)+' — البيانات والجولات هتفضل محفوظة، الكارت هيبقى رمادي.</p>'
+   +'<label class="fld"><span>تاريخ الخروج · Date</span><input type="date" id="dcDate" value="'+todayISO()+'"></label>'
+   +'<label class="fld"><span>ملاحظة الخروج · Discharge note</span><textarea id="dcNote" rows="3" placeholder="Discharged with improvement — general surgery OPD follow-up."></textarea></label>'
+   +'<div class="acts"><button class="btn" data-act="closeSheet">إلغاء</button>'
+   +'<button class="btn primary" data-act="doDischarge" data-id="'+p.id+'">تأكيد الخروج</button></div>'
+   +'</div></div>';
+}
+function doDischarge(id){
+  var p=patient(id);
+  var d=document.getElementById("dcDate").value||todayISO();
+  var n=document.getElementById("dcNote").value.trim();
+  p.status="discharged";
+  p.discharge={date:d,note:n||"Discharged "+dmyFull(d)+" with improvement — general surgery OPD follow-up."};
+  p.location="Discharged "+dmy(d);
+  save(); closeSheet(); render(); toast("تم تسجيل الخروج");
+}
+
+/* ============ menu / data ============ */
+function normName(x){
+  return String(x||"").toLowerCase()
+    .replace(/[\u0640\u064b-\u0652]/g,"")
+    .replace(/[.,·•\/\\|]/g," ")
+    .replace(/\s+/g," ").trim();
+}
+
+function findLocalPatient(inp){
+  var a=normName(inp.ar), e=normName(inp.en);
+  var hits=S.data.patients.filter(function(p){
+    var pa=normName(p.ar), pe=normName(p.en);
+    var nameMatch=(a && (a===pa||a===pe)) || (e && (e===pa||e===pe));
+    if(!nameMatch) return false;
+    var ai=inp.admissionDate||"", al=p.admissionDate||"";
+    if(ai && al) return ai===al;
+    if(!ai && !al) return true;
+    return normName(inp.admission||"")===normName(p.admission||"");
+  });
+  return hits[0]||null;
+}
+
+function isEmpty(v){ return v===undefined||v===null||String(v).trim()===""; }
+
+function mergePatient(local,inp,st,serverWins){
+  ["age","sex","diagnosis","cc","pmhx","pshx","opType","hospitalNo","missing","admission","admissionDate","location","bed"].forEach(function(k){
+    if(isEmpty(local[k]) && !isEmpty(inp[k])){ local[k]=inp[k]; st.filled++; }
+  });
+  if(isEmpty(local.status) && !isEmpty(inp.status)) local.status=inp.status;
+  if(!local.discharge && inp.discharge) local.discharge=inp.discharge;
+
+  ["orders","requested","operative"].forEach(function(k){
+    (inp[k]||[]).forEach(function(v){
+      if(isEmpty(v)) return;
+      local[k]=local[k]||[];
+      if(local[k].indexOf(v)<0){ local[k].push(v); st.lists++; }
+    });
+  });
+  (inp.imaging||[]).forEach(function(im){
+    if(isEmpty(im.text)&&isEmpty(im.label)) return;
+    local.imaging=local.imaging||[];
+    var exists=local.imaging.some(function(x){ return (x.label||"")===(im.label||"") && (x.text||"")===(im.text||""); });
+    if(!exists){ local.imaging.push({label:im.label||"",text:im.text||""}); st.lists++; }
+  });
+
+  (inp.rounds||[]).forEach(function(r){
+    if(!r||!r.date) return;
+    local.rounds=local.rounds||[];
+    var ex=local.rounds.filter(function(x){ return x.date===r.date && (x.session||"AM")===(r.session||"AM"); })[0];
+    if(!ex){
+      local.rounds.push({date:r.date,session:r.session||"AM",values:Object.assign({},r.values||{}),note:r.note||""});
+      st.rounds++;
+      return;
+    }
+    var vals=ex.values||(ex.values={});
+    var fresher=serverWins && r.updatedAt && (!ex.updatedAt || r.updatedAt>ex.updatedAt);
+    Object.keys(r.values||{}).forEach(function(k){
+      if(fresher){ if(!isEmpty(r.values[k]) && vals[k]!==r.values[k]){ vals[k]=r.values[k]; st.cells++; } return; }
+      if(isEmpty(vals[k]) && !isEmpty(r.values[k])){ vals[k]=r.values[k]; st.cells++; }
+    });
+    if(fresher){ if(!isEmpty(r.note) && ex.note!==r.note){ ex.note=r.note; st.cells++; } ex.updatedAt=r.updatedAt; }
+    else if(isEmpty(ex.note) && !isEmpty(r.note)){ ex.note=r.note; st.cells++; }
+  });
+  local.rounds.sort(roundSort);
+
+  (inp.labs||[]).forEach(function(l){
+    if(!l||!l.date) return;
+    local.labs=local.labs||[];
+    var ex=local.labs.filter(function(x){ return x.date===l.date; })[0];
+    if(!ex){
+      local.labs.push({date:l.date,values:Object.assign({},l.values||{})});
+      st.labs++;
+      return;
+    }
+    var vals=ex.values||(ex.values={});
+    Object.keys(l.values||{}).forEach(function(k){
+      if(isEmpty(vals[k]) && !isEmpty(l.values[k])){ vals[k]=l.values[k]; st.cells++; }
+    });
+  });
+
+  (inp.labOrder||[]).forEach(function(t){
+    if(isEmpty(t)) return;
+    local.labOrder=local.labOrder||[];
+    if(local.labOrder.indexOf(t)<0) local.labOrder.push(t);
+  });
+  local.labRef=local.labRef||{};
+  Object.keys(inp.labRef||{}).forEach(function(t){
+    if(!local.labRef[t] && inp.labRef[t]) local.labRef[t]=inp.labRef[t];
+  });
+}
+
+function importMerge(d,serverWins){
+  var st={newPatients:0,rounds:0,cells:0,labs:0,lists:0,filled:0};
+  (d.patients||[]).forEach(function(inp){
+    if(!inp || (isEmpty(inp.ar)&&isEmpty(inp.en))) return;
+    var local=findLocalPatient(inp);
+    if(local){ mergePatient(local,inp,st,serverWins); return; }
+    var np=clone(inp);
+    np.rounds=np.rounds||[]; np.labs=np.labs||[]; np.labOrder=np.labOrder||[];
+    np.labRef=np.labRef||{}; np.orders=np.orders||[]; np.requested=np.requested||[];
+    np.imaging=np.imaging||[]; np.operative=np.operative||[];
+    if(!np.id || patient(np.id)) np.id="p"+Math.random().toString(36).slice(2,8);
+    if(!np.n) np.n=S.data.patients.length+1;
+    S.data.patients.push(np);
+    st.newPatients++;
+  });
+  save();
+  return st;
+}
+
+function importSummary(st){
+  var rows=[];
+  if(st.newPatients) rows.push(["مرضى جداد",st.newPatients]);
+  if(st.rounds) rows.push(["جولات جديدة",st.rounds]);
+  if(st.cells) rows.push(["خلايا فاضية اتملت",st.cells]);
+  if(st.labs) rows.push(["تواريخ تحاليل جديدة",st.labs]);
+  if(st.lists) rows.push(["أوامر / أشعة مضافة",st.lists]);
+  if(st.filled) rows.push(["بيانات ناقصة اتملت",st.filled]);
+  var body=rows.length
+    ? rows.map(function(r){ return '<div class="kv"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>'; }).join("")
+    : '<p style="margin:0;color:#6b7f89;font-size:12.5px">الملف مفيهوش حاجة جديدة. كل حاجة موجودة عندك بالفعل.</p>';
+  document.getElementById("sheetRoot").innerHTML=
+   '<div class="backdrop" data-act="closeSheet"><div class="sheet" data-act="noop">'
+   +'<h3>تم دمج الملف</h3>'
+   +'<p class="s">الدمج مش بيستبدل. كل حاجة عندك فضلت زي ما هي، والجديد بس هو اللي اتضاف.</p>'
+   +body
+   +'<div class="acts"><button class="btn primary" data-act="closeSheet">تمام</button></div>'
+   +'</div></div>';
+}
+
+function openMenu(){
+  var root=document.getElementById("sheetRoot");
+  root.innerHTML='<div class="backdrop" data-act="closeSheet"><div class="sheet" data-act="noop">'
+   +'<h3>البيانات والإعدادات</h3><p class="s">كل حاجة محفوظة على الجهاز نفسه — مفيش إنترنت ولا سيرفر.</p>'
+   +'<div class="menu-item" data-act="export"><span class="ic">↓</span><div>تصدير نسخة JSON<span class="desc">احفظ ملف بالبيانات كلها</span></div></div>'
+   +'<div class="menu-item" data-act="exporthtml"><span class="ic">↓</span><div>تنزيل نسخة HTML كاملة<span class="desc">ملف واحد فيه بياناتك — يفتح أوفلاين على أي جهاز</span></div></div>'
+   +'<div class="menu-item" data-act="sync"><span class="ic">⟳</span><div>تحديث من السيرفر<span class="desc">يسحب آخر مرور منشور</span></div></div>'
+   +'<div class="menu-item" data-act="publishfile"><span class="ic">⇪</span><div>تنزيل data.json للنشر<span class="desc">الملف اللي بيترفع على اللينك — بنسخة أحدث</span></div></div>'
+   +'<div class="menu-item" data-act="import"><span class="ic">↑</span><div>استيراد ودمج ملف JSON<span class="desc">يضيف اللي مش موجود، ومش بيمسح ولا بيستبدل حاجة عندك</span></div></div>'
+   +'<div class="menu-item" data-act="reset"><span class="ic">↺</span><div>إرجاع بيانات 29/12<span class="desc">يمسح التعديلات ويرجع للبيانات الأصلية</span></div></div>'
+   +'<div class="menu-item" data-act="closeSheet"><span class="ic">✕</span><div>إغلاق</div></div>'
+   +'<input type="file" id="importFile" accept="application/json,.json" class="hidden">'
+   +'</div></div>';
+  var fi=document.getElementById("importFile");
+  fi.addEventListener("change",function(){
+    var f=fi.files&&fi.files[0]; if(!f) return;
+    var fr=new FileReader();
+    fr.onload=function(){
+      try{
+        var d=JSON.parse(fr.result);
+        if(!d||!d.patients||!d.patients.length) throw new Error("bad");
+        var st=importMerge(d);
+        importSummary(st);
+        render();
+      }catch(e){ toast("الملف غير صالح"); }
+    };
+    fr.readAsText(f);
+  });
+}
+
+function exportJSON(){
+  var name="ward-tracker-"+todayISO()+".json";
+  var blob=new Blob([JSON.stringify(S.data,null,2)],{type:"application/json"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },1500);
+  toast("تم تصدير "+name);
+}
+
+function exportHTML(){
+  var snap=clone(S.data);
+  var copy=document.documentElement.cloneNode(true);
+  var seed=copy.querySelector("#payloadScript");
+  if(seed) seed.textContent="window.__SEED__="+JSON.stringify(snap)+";";
+  var appEl=copy.querySelector("#app"); if(appEl) appEl.innerHTML="";
+  var sh=copy.querySelector("#sheetRoot"); if(sh) sh.innerHTML="";
+  copy.querySelectorAll(".toast").forEach(function(t){ t.remove(); });
+  var html="<!doctype html>\n"+copy.outerHTML;
+  var blob=new Blob([html],{type:"text/html"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download="Ward_Tracker_"+todayISO()+".html";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },1500);
+  closeSheet();
+  toast("تم تنزيل النسخة الكاملة");
+}
+
+function publishFile(){
+  var out=clone(S.data);
+  out.app="surgery-ward";
+  out.version=(Number(S.data.version)||0)+1;
+  out.updatedAt=new Date().toISOString();
+  var txt=JSON.stringify(out,null,1);
+  var blob=new Blob([txt],{type:"application/json"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download="data.json";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },1500);
+  S.data.version=out.version; S.data.updatedAt=out.updatedAt;
+  save(); closeSheet();
+  toast("تم تنزيل data.json · نسخة "+out.version);
+}
+
+/* ============ events ============ */
+function render(){
+  var r=route(), app=document.getElementById("app"), html="";
+  if(!r.length||r[0]==="") html=renderList();
+  else if(r[0]==="p"&&r[1]){
+    if(r[2]==="round") html=renderRoundForm(r[1]);
+    else if(r[2]==="labs") html=renderLabsForm(r[1]);
+    else html=renderPatient(r[1]);
+  }
+  else if(r[0]==="new") html=renderPatientForm(null);
+  else if(r[0]==="edit") html=renderPatientForm(r[1]);
+  else if(r[0]==="round") html=renderRoundForm(null);
+  else html=renderList();
+  app.innerHTML=html;
+  window.scrollTo(0,0);
+  updateDateHint();
+}
+function updateList(){
+  var list=document.querySelector(".list");
+  if(!list) return;
+  var q=S.q.trim().toLowerCase();
+  var pts=S.data.patients.slice().sort(sortPts).filter(function(p){
+    if(S.filter!=="all"&&p.status!==S.filter) return false;
+    if(!q) return true;
+    return ((p.ar||"")+" "+(p.en||"")+" "+(p.diagnosis||"")+" "+(p.location||"")+" "+(p.bed||"")).toLowerCase().indexOf(q)>=0;
+  });
+  list.innerHTML=pts.length?pts.map(cardHTML).join(""):'<div class="empty-state">لا يوجد مرضى مطابقون</div>';
+}
+
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-act]");
+  if(!t) return;
+  var act=t.getAttribute("data-act"), id=t.getAttribute("data-id");
+  if(act==="open"){ go("#/p/"+id); }
+  else if(act==="back"){ history.length>1?history.back():go("#/"); }
+  else if(act==="back2"){ id?go("#/p/"+id):go("#/"); }
+  else if(act==="newpatient"){ go("#/new"); }
+  else if(act==="newround"){ go("#/p/"+id+"/round"); }
+  else if(act==="labs"){ go("#/p/"+id+"/labs"); }
+  else if(act==="edit"){ go("#/edit/"+id); }
+  else if(act==="discharge"){ openDischarge(id); }
+  else if(act==="doDischarge"){ doDischarge(id); }
+  else if(act==="menu"){ openMenu(); }
+  else if(act==="export"){ exportJSON(); }
+  else if(act==="exporthtml"){ exportHTML(); }
+  else if(act==="publishfile"){ publishFile(); }
+  else if(act==="sync"){ closeSheet(); toast("بيتم التحديث…"); syncNow(); }
+  else if(act==="dismissNotice"){ S.notice=null; render(); }
+  else if(act==="import"){ var fi=document.getElementById("importFile"); if(fi) fi.click(); }
+  else if(act==="reset"){
+    if(confirm("هيتم مسح التعديلات والرجوع لبيانات 29/12. متأكد؟")){
+      S.data=bootstrapData(); normalize(); save(); closeSheet(); go("#/"); render(); toast("تم الرجوع للبيانات الأصلية");
+    }
+  }
+  else if(act==="closeSheet"){ closeSheet(); }
+  else if(act==="noop"){ return; }
+  else if(act==="filter"){ S.filter=t.getAttribute("data-f"); render(); }
+  else if(act==="clearq"){ S.q=""; render(); }
+  else if(act==="seg"){
+    S.seg=t.getAttribute("data-v");
+    var box=t.parentNode; box.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",b===t); });
+  }
+});
+
+function updateDateHint(){
+  var inp=document.querySelector("[data-dateinput]");
+  var hint=document.querySelector("[data-datehint]");
+  if(!inp||!hint) return;
+  var iso=inp.value;
+  hint.textContent=iso?(dayName(iso)+" · "+dmyFull(iso)):"اختر التاريخ";
+}
+document.addEventListener("change",function(e){
+  if(!e.target||!e.target.hasAttribute) return;
+  if(e.target.hasAttribute("data-dateinput")) updateDateHint();
+  if(e.target.hasAttribute("data-sex")){
+    var f=e.target.closest("form");
+    if(f) f.setAttribute("data-sextouched","1");
+  }
+});
+document.addEventListener("input",function(e){
+  var el=e.target;
+  if(el.id==="q"){ S.q=el.value; updateList(); return; }
+  if(el.matches&&el.matches("input[data-test]")){ liveLabCheck(el); }
+});
+
+document.addEventListener("submit",function(e){
+  var f=e.target;
+  if(f.id==="roundForm"){ e.preventDefault(); saveRound(f); }
+  else if(f.id==="labsForm"){ e.preventDefault(); saveLabs(f); }
+  else if(f.id==="ptForm"){ e.preventDefault(); savePatient(f); }
+});
+
+window.addEventListener("hashchange",render);
+
+/* boot */
+load();
+if(!location.hash) location.hash="#/";
+render();
+syncNow();
+})();
+
+</script>
+</body>
+</html>
